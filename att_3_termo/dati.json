@@ -1,0 +1,524 @@
+[
+  {
+    "kelvin": 294.0,
+    "celsius": 20.85,
+    "fahrenheit": 69.52,
+    "data_ora": "2026-12-31T16:29:58"
+  },
+  {
+    "kelvin": 294.02,
+    "celsius": 20.87,
+    "fahrenheit": 69.57,
+    "data_ora": "2026-12-31T16:29:58"
+  },
+  {
+    "kelvin": 293.84,
+    "celsius": 20.69,
+    "fahrenheit": 69.23,
+    "data_ora": "2026-12-31T16:29:59"
+  },
+  {
+    "kelvin": 293.84,
+    "celsius": 20.69,
+    "fahrenheit": 69.23,
+    "data_ora": "2026-12-31T16:29:59"
+  },
+  {
+    "kelvin": 293.89,
+    "celsius": 20.74,
+    "fahrenheit": 69.33,
+    "data_ora": "2026-12-31T16:30:00"
+  },
+  {
+    "kelvin": 294.02,
+    "celsius": 20.87,
+    "fahrenheit": 69.57,
+    "data_ora": "2026-12-31T16:30:00"
+  },
+  {
+    "kelvin": 294.02,
+    "celsius": 20.87,
+    "fahrenheit": 69.57,
+    "data_ora": "2026-12-31T16:30:01"
+  },
+  {
+    "kelvin": 294.16,
+    "celsius": 21.01,
+    "fahrenheit": 69.81,
+    "data_ora": "2026-12-31T16:30:01"
+  },
+  {
+    "kelvin": 294.02,
+    "celsius": 20.87,
+    "fahrenheit": 69.57,
+    "data_ora": "2026-12-31T16:30:02"
+  },
+  {
+    "kelvin": 293.89,
+    "celsius": 20.74,
+    "fahrenheit": 69.33,
+    "data_ora": "2026-12-31T16:30:02"
+  },
+  {
+    "kelvin": 293.84,
+    "celsius": 20.69,
+    "fahrenheit": 69.23,
+    "data_ora": "2026-12-31T16:30:03"
+  },
+  {
+    "kelvin": 293.84,
+    "celsius": 20.69,
+    "fahrenheit": 69.23,
+    "data_ora": "2026-12-31T16:30:03"
+  },
+  {
+    "kelvin": 293.89,
+    "celsius": 20.74,
+    "fahrenheit": 69.33,
+    "data_ora": "2026-12-31T16:30:04"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:04"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:05"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:05"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:06"
+  },
+  {
+    "kelvin": 294.0,
+    "celsius": 20.85,
+    "fahrenheit": 69.52,
+    "data_ora": "2026-12-31T16:30:06"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:07"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:07"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:08"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:08"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:09"
+  },
+  {
+    "kelvin": 293.84,
+    "celsius": 20.69,
+    "fahrenheit": 69.23,
+    "data_ora": "2026-12-31T16:30:09"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:10"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:10"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:11"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:11"
+  },
+  {
+    "kelvin": 293.81,
+    "celsius": 20.66,
+    "fahrenheit": 69.18,
+    "data_ora": "2026-12-31T16:30:12"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:12"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:13"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:13"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:14"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:14"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:15"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:15"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:16"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:16"
+  },
+  {
+    "kelvin": 294.02,
+    "celsius": 20.87,
+    "fahrenheit": 69.57,
+    "data_ora": "2026-12-31T16:30:17"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:17"
+  },
+  {
+    "kelvin": 293.75,
+    "celsius": 20.6,
+    "fahrenheit": 69.09,
+    "data_ora": "2026-12-31T16:30:18"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:18"
+  },
+  {
+    "kelvin": 293.75,
+    "celsius": 20.6,
+    "fahrenheit": 69.09,
+    "data_ora": "2026-12-31T16:30:19"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:20"
+  },
+  {
+    "kelvin": 293.81,
+    "celsius": 20.66,
+    "fahrenheit": 69.18,
+    "data_ora": "2026-12-31T16:30:20"
+  },
+  {
+    "kelvin": 293.84,
+    "celsius": 20.69,
+    "fahrenheit": 69.23,
+    "data_ora": "2026-12-31T16:30:21"
+  },
+  {
+    "kelvin": 293.84,
+    "celsius": 20.69,
+    "fahrenheit": 69.23,
+    "data_ora": "2026-12-31T16:30:21"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:22"
+  },
+  {
+    "kelvin": 294.1,
+    "celsius": 20.95,
+    "fahrenheit": 69.71,
+    "data_ora": "2026-12-31T16:30:22"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:23"
+  },
+  {
+    "kelvin": 293.81,
+    "celsius": 20.66,
+    "fahrenheit": 69.18,
+    "data_ora": "2026-12-31T16:30:23"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:24"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:24"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:25"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:25"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:26"
+  },
+  {
+    "kelvin": 293.54,
+    "celsius": 20.39,
+    "fahrenheit": 68.7,
+    "data_ora": "2026-12-31T16:30:26"
+  },
+  {
+    "kelvin": 293.81,
+    "celsius": 20.66,
+    "fahrenheit": 69.18,
+    "data_ora": "2026-12-31T16:30:27"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:27"
+  },
+  {
+    "kelvin": 293.75,
+    "celsius": 20.6,
+    "fahrenheit": 69.09,
+    "data_ora": "2026-12-31T16:30:28"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:28"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:29"
+  },
+  {
+    "kelvin": 293.75,
+    "celsius": 20.6,
+    "fahrenheit": 69.09,
+    "data_ora": "2026-12-31T16:30:29"
+  },
+  {
+    "kelvin": 293.75,
+    "celsius": 20.6,
+    "fahrenheit": 69.09,
+    "data_ora": "2026-12-31T16:30:30"
+  },
+  {
+    "kelvin": 293.75,
+    "celsius": 20.6,
+    "fahrenheit": 69.09,
+    "data_ora": "2026-12-31T16:30:30"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:31"
+  },
+  {
+    "kelvin": 293.54,
+    "celsius": 20.39,
+    "fahrenheit": 68.7,
+    "data_ora": "2026-12-31T16:30:31"
+  },
+  {
+    "kelvin": 293.7,
+    "celsius": 20.55,
+    "fahrenheit": 68.99,
+    "data_ora": "2026-12-31T16:30:32"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:32"
+  },
+  {
+    "kelvin": 293.78,
+    "celsius": 20.63,
+    "fahrenheit": 69.14,
+    "data_ora": "2026-12-31T16:30:33"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:33"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:34"
+  },
+  {
+    "kelvin": 293.54,
+    "celsius": 20.39,
+    "fahrenheit": 68.7,
+    "data_ora": "2026-12-31T16:30:34"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:35"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:35"
+  },
+  {
+    "kelvin": 293.51,
+    "celsius": 20.36,
+    "fahrenheit": 68.66,
+    "data_ora": "2026-12-31T16:30:36"
+  },
+  {
+    "kelvin": 293.54,
+    "celsius": 20.39,
+    "fahrenheit": 68.7,
+    "data_ora": "2026-12-31T16:30:36"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:37"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:37"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:38"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:38"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:39"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:39"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:40"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:40"
+  },
+  {
+    "kelvin": 293.75,
+    "celsius": 20.6,
+    "fahrenheit": 69.09,
+    "data_ora": "2026-12-31T16:30:41"
+  },
+  {
+    "kelvin": 293.73,
+    "celsius": 20.58,
+    "fahrenheit": 69.04,
+    "data_ora": "2026-12-31T16:30:41"
+  }
+]
