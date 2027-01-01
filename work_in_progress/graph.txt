@@ -1,0 +1,47 @@
+*   674dc3c (HEAD -> master, origin/master) Merge branch 'master' of github.com:EliaSalerno/pr_esp32
+|\  
+| * 7d51339 Create ntfy on micropython.html
+| * e026338 Create ntfy teoria più piccolo esempio.html
+| * 78de192 Delete ntfy teoria e piccolo test
+| * c97bd98 Create ntfy teoria e piccolo test
+* | 46da9be Master: update repo - new activity thermo
+|/  
+*   13fd27a Merge branch 'master' of github.com:EliaSalerno/pr_esp32
+|\  
+| * 1c0bef1 Master: update repo + add micropython_esp32 little manual
+* | 0aa6ccf Master: test on boot.py and download firmware
+|/  
+* a1b52a4 Master: update repo
+* 0f5f275 Master: update teacher.md
+* e8057a3 Master: update repo with doc on comunication
+* 1e94b20 Master: update repo - ad images on second activity
+* 89b5e56 Master: update repo - add second activity on esp32
+* b257b24 Master: add image on UART
+* 0b7c9d7 Master: update html first activity
+* af4db22 Master: alter html
+* eb3238d Master: add attività 1 con picoscop
+* c5526dc Master: move site in home
+* e4aba6a Master: add site
+* 2570c85 Master: update repo add -comandi di rete-
+* caf6f3b Master: update wifi config for school network
+* 0b0781a Master: update repo add web_server
+* ac4308f Master: test webserver with template
+* 8dd5a59 Master: update wifi_config.py
+* 9db72b3 Master: add firmware esp
+* c294f28 Master: update readme2
+* 123a460 Master: update repo with test on deep sleep
+* 9dd5a50 Master: update repo with info file
+* 4ae74f7 Master: update repo add new file on configure and other
+* 65d25d4 Master: add step2
+* a669e1c Master: step3
+* 65cd970 Master: update repo with last modify
+* f8f27c1 Master: update repo with last modify
+* 995a688 Master: update repo with little example
+* 3bc06ce Master: folder reorganization
+* abca49f Master: update configure.md
+* ef92e93 Master: update configure
+* 4a01746 Master: configure esp on pc
+* c85aaf9 Master: update readme
+* f34cb96 Master: update repo add new file to introduce esp32
+* 09a9cf4 Master: add gitignore
+* ecc2ea8 Master: update repo - add readme

@@ -17,13 +17,15 @@ L'impiego di MicroPython non è una semplice scelta di comodità, ma una decisio
 - **ADC dual-block** - Attenzione: ADC2 condiviso con il modulo WiFi
 - **Deep-Sleep avanzato** - Gestione granulare del risveglio via RTC e Pad Hold
 
-## Contenuti del progetto
+## Struttura del progetto
 
-| File | Descrizione |
-|------|-------------|
-| `ESP32_Specifiche_tecniche_e_periferiche_con_micropython.md` | Guida tecnica completa: architettura CPU, UART, PWM/ADC, bus I2C/SPI, gestione energia e tabella di riferimento pin |
-| `ESP32_MicroPython_IoT_Essentials.pdf` | Materiale di approfondimento sulle essenzialità MicroPython per IoT |
-| `img/Guida_tecnica_hardware_e_protocolli.png` | Rappresentazione visiva dei protocolli e dell'hardware |
+| Percorso | Descrizione |
+|----------|-------------|
+| `teoria/` | Materiale teorico e di riferimento: `intro/` (specifiche tecniche ESP32 + PDF), `appunti/` (contenuti non ancora inseriti nelle attività), guide (`firstwork.md`, `readme2.md`) |
+| `attività/` | Attività pratiche: `att_1_picoscope/`, `att_2_esercitazioni_esp32/`, `att_3_termo/`, esercizi passo-passo `step1/`–`step4/` |
+| `configurazione/` | Materiale di configurazione: `docs/` (guide setup/Wi‑Fi), `firmware/` (firmware ESP32 / ESP32-C3) |
+| `work_in_progress/` | Materiale di lavoro in corso (test, bozze, appunti operativi) |
+| `*.html`, `css/`, `images/` | Sito guida navigabile (teoria, configurazione, rete, MicroPython, esempi) |
 
 ## Riferimento rapido pin
 
