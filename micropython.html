@@ -195,7 +195,7 @@ def connetti(ssid, password, timeout=15):
     return wlan
 
 try:
-    wlan = connetti("NOME_RETE", "PASSWORD_RETE")
+    wlan = connetti("SSID", "PASSWORD")
     print("IP:", wlan.ifconfig())
 except Exception as e:
     print("Errore:", e)</code></pre>
@@ -220,7 +220,7 @@ except Exception as e:
         <summary>WebREPL: REPL via browser</summary>
         <p>Con <code class="inline">webrepl.start()</code> (in <code class="inline">boot.py</code>)
         puoi aprire una REPL via Wi-Fi dal browser, utile quando la scheda è lontana dal PC.</p>
-        <p><a href="http://micropython.org/webrepl" target="_blank" rel="noopener">Client WebREPL →</a></p>
+        <p>Configurazione, connessione, trasferimento file e sicurezza sono trattati nella <a href="webrepl.html">pagina dedicata al WebREPL →</a>.</p>
       </details>
 
       <nav class="pager">
@@ -239,6 +239,7 @@ except Exception as e:
     <a href="configurazione.html">Configurazione</a> ·
     <a href="rete.html">Rete</a> ·
     <a href="micropython.html">MicroPython</a> ·
+    <a href="webrepl.html">WebREPL</a> ·
     <a href="esempi.html">Esempi</a>
   </p>
 </footer>

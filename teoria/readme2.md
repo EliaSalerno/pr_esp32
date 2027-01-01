@@ -164,8 +164,8 @@ def connect_wifi(ssid, password, timeout=15):
     return wlan
 
 if __name__ == "__main__":
-    SSID = "..."
-    PASSWORD = "..."
+    SSID = "SSID"
+    PASSWORD = "PASSWORD"
     connect_wifi(SSID, PASSWORD)
 ```
 
@@ -316,13 +316,9 @@ Comandi `esptool`:
 
 ## 11. Nota di sicurezza (importante)
 
-All'interno del repository sono presenti **credenziali WiFi reali** (SSID e password) in chiaro nei file:
-- `attività/step1/wifi_config.py`
-- `attività/step3/web_server.py`
+Le credenziali Wi‑Fi nel repository sono state sostituite con i placeholder `SSID` e `PASSWORD` (ad esempio in `attività/step1/wifi_config.py` e `attività/step3/web_server.py`).
 
-**Raccomandazione:** queste credenziali non dovrebbero essere versionate/condivise. È buona pratica rimuoverle e sostituirle con placeholder, oppure leggerle da variabili d'ambiente o da file separati esclusi dal controllo di versione (vedi `.gitignore`).
-
-> NOTA: questo documento descrive gli argomenti senza riportare le credenziali effettive.
+**Raccomandazione:** non inserire credenziali reali nei file versionati/condivisi; leggile da variabili d'ambiente o da un file separato escluso dal controllo di versione (vedi `.gitignore`).
 
 ---
 

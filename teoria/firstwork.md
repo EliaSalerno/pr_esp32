@@ -167,8 +167,8 @@ def connect_wifi(ssid, password, timeout=15):
     return wlan
 
 if __name__ == "__main__":
-    SSID = "NOME_RETE"
-    PASSWORD = "PASSWORD_RETE"
+    SSID = "SSID"
+    PASSWORD = "PASSWORD"
     connect_wifi(SSID, PASSWORD)
 ```
 
@@ -222,7 +222,7 @@ mpremote connect COM3 fs cp microdot.py :microdot.py
 from microdot import Microdot
 import wifi_config  # riusa lo script di connessione già scritto
 
-wifi_config.connect_wifi("NOME_RETE", "PASSWORD_RETE")
+wifi_config.connect_wifi("SSID", "PASSWORD")
 
 app = Microdot()
 

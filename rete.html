@@ -106,13 +106,13 @@ def connect_wifi(ssid, password, timeout=15):
       <p>Con il file salvato come <code class="inline">wifi_config.py</code> (<strong>non</strong> <code class="inline">boot.py</code> né <code class="inline">main.py</code>), la scheda <strong>non</strong> si connette da sola: il blocco <code class="inline">if __name__ == "__main__":</code> scatta solo quando il file è eseguito come script principale, non quando viene importato.</p>
 
       <h3>Metodo 1 — comando singolo (consigliato)</h3>
-      <pre class="term"><code>mpremote connect COM5 exec "import wifi_config; wifi_config.connect_wifi('NOME_RETE', 'PASSWORD_RETE')"</code></pre>
+      <pre class="term"><code>mpremote connect COM5 exec "import wifi_config; wifi_config.connect_wifi('SSID', 'PASSWORD')"</code></pre>
       <p class="small muted">Vedrai l'output in tempo reale: i puntini di attesa, poi "Connesso!" con l'IP assegnato.</p>
 
       <h3>Metodo 2 — dalla REPL interattiva</h3>
       <pre class="term"><code>mpremote connect COM5
 &gt;&gt;&gt; import wifi_config
-&gt;&gt;&gt; wifi_config.connect_wifi('NOME_RETE', 'PASSWORD_RETE')</code></pre>
+&gt;&gt;&gt; wifi_config.connect_wifi('SSID', 'PASSWORD')</code></pre>
       <p class="small muted">Per uscire dalla REPL: <kbd>Ctrl</kbd> + <kbd>]</kbd>.</p>
 
       <div class="callout tip">
@@ -142,15 +142,15 @@ def connect_wifi(ssid, password, timeout=15):
       <pre><code># ... funzione connect_wifi identica a prima ...
 
 # Esecuzione automatica all'avvio (nessun blocco if __name__)
-SSID = "NOME_RETE"
-PASSWORD = "PASSWORD_RETE"
+SSID = "SSID"
+PASSWORD = "PASSWORD"
 connect_wifi(SSID, PASSWORD)</code></pre>
 
       <p>Copialo sulla scheda <strong>rinominandolo</strong> <code class="inline">boot.py</code>:</p>
       <pre class="term"><code>mpremote connect COM5 fs cp wifi_config.py :boot.py</code></pre>
 
       <ol class="steps">
-        <li><strong>Verifica</strong>Fai un reset fisico (pulsante <strong>EN/RST</strong>) e collegati subito alla REPL per vedere l'output: <code class="inline">Connessione a NOME_RETE...</code> → <code class="inline">Connesso!</code> con l'IP.</li>
+        <li><strong>Verifica</strong>Fai un reset fisico (pulsante <strong>EN/RST</strong>) e collegati subito alla REPL per vedere l'output: <code class="inline">Connessione a SSID...</code> → <code class="inline">Connesso!</code> con l'IP.</li>
         <li><strong>Controlla l'IP senza rientrare in REPL</strong><code class="inline">mpremote connect COM5 exec "import network; print(network.WLAN(network.STA_IF).ifconfig())"</code></li>
         <li><strong>Attenzione al boot.py esistente</strong>Se c'è già, <code class="inline">fs cp</code> lo sovrascrive <em>senza avviso</em>. Fai un backup: <code class="inline">mpremote connect COM5 fs cp :boot.py boot_backup.py</code></li>
         <li><strong>Per disattivare l'automatismo</strong>Elimina il file: <code class="inline">mpremote connect COM5 fs rm :boot.py</code></li>
@@ -235,7 +235,7 @@ mpremote exec "import network; network.hostname('esp32-lab')"</code></pre>
       <!-- AP -->
       <h2 id="ap">Modalità Access Point</h2>
       <p>L'ESP32 può creare una propria rete Wi-Fi alla quale collegarsi direttamente:</p>
-      <pre class="term"><code>mpremote exec "import network; ap = network.WLAN(network.AP_IF); ap.active(True); ap.config(essid='ESP32-AP', password='12345678', authmode=network.AUTH_WPA2_PSK); print(ap.ifconfig())"</code></pre>
+      <pre class="term"><code>mpremote exec "import network; ap = network.WLAN(network.AP_IF); ap.active(True); ap.config(essid='SSID', password='PASSWORD', authmode=network.AUTH_WPA2_PSK); print(ap.ifconfig())"</code></pre>
       <p class="small muted">Il tipico IP dell'AP è <code class="inline">192.168.4.1</code>.</p>
       <div class="table-scroll">
       <table>
@@ -253,6 +253,10 @@ mpremote exec "import network; network.hostname('esp32-lab')"</code></pre>
       <div class="callout info">
         <span class="tag">Non c'è ping</span>
         <p>MicroPython <strong>non ha un comando <code class="inline">ping</code></strong> integrato. Ecco le alternative.</p>
+      </div>
+      <div class="callout info">
+        <span class="tag">REPL via rete</span>
+        <p>Per lavorare sulla scheda via Wi-Fi senza cavo seriale c'è <strong>WebREPL</strong> (porta 8266): configurazione e sicurezza nella <a href="webrepl.html">pagina dedicata →</a>.</p>
       </div>
       <div class="code-head"><span>Risoluzione DNS</span></div>
       <pre class="term"><code>mpremote exec "import socket; print(socket.getaddrinfo('google.com', 80)[0][-1])"</code></pre>
@@ -297,7 +301,7 @@ mpremote exec "import requests; r = requests.get('http://example.com'); print(r.
 
       <div class="callout danger">
         <span class="tag">Sicurezza</span>
-        <p>Nel repository sono presenti credenziali Wi-Fi reali in chiaro in <code class="inline">attività/step1/wifi_config.py</code> e <code class="inline">attività/step3/web_server.py</code>: non dovrebbero essere versionate. Sostituiscile con placeholder o leggile da file esclusi dal controllo di versione.</p>
+        <p>Nel repository sono usati solo placeholder (<code class="inline">SSID</code> / <code class="inline">PASSWORD</code>), ad esempio in <code class="inline">attività/step1/wifi_config.py</code> e <code class="inline">attività/step3/web_server.py</code>: non inserire mai credenziali reali nei file versionati, ma leggile da un file escluso dal controllo di versione.</p>
       </div>
 
       <nav class="pager">

@@ -335,6 +335,21 @@ details > :not(summary) { margin-left: 0.2rem; }
 .steps > li:last-child { border-left-color: transparent; padding-bottom: 0; }
 .steps > li > strong { display: block; color: var(--text); }
 
+/* ---------- Device selector ---------- */
+.modello-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+.modello-input:focus { outline: none; border-color: var(--accent); }
+
 /* ---------- Figures ---------- */
 figure { margin: 1.2rem 0; }
 figure img { border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; display: block; }
