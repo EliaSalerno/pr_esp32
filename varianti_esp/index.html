@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varianti ESP · ESP32-C3 — MicroPython</title>
+<meta name="description" content="Sezione dedicata alle varianti di ESP32 diverse dal classico: percorso completo per ESP32-C3 con MicroPython, teoria, configurazione, rete ed esempi.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="logo">ESP</span>
+      <span>Varianti ESP · ESP32-C3<small>← Torna al sito ESP32 classico</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigazione della sezione">
+      <a href="index.html" aria-current="page">Home C3</a>
+      <a href="teoria.html">Teoria</a>
+      <a href="configurazione.html">Configurazione</a>
+      <a href="rete.html">Rete</a>
+      <a href="micropython.html">MicroPython</a>
+      <a href="esempi.html">Esempi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Sezione varianti · SoC RISC-V</span>
+    <h1>Imparare l'<span class="hl">ESP32-C3</span> con <span class="hl">MicroPython</span></h1>
+    <p class="lead">
+      Questa sezione riprende lo stesso percorso del sito principale — teoria, configurazione,
+      rete, MicroPython ed esempi — ma riscritto per l'<strong>ESP32-C3</strong>. Il sito principale
+      resta dedicato all'<strong>ESP32 classico</strong>; qui trovi le differenze di hardware,
+      pinout, firmware e API senza mescolare le due famiglie.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="teoria.html">Inizia dalla teoria C3 →</a>
+      <a class="btn" href="../index.html">← Sito ESP32 classico</a>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><span class="v">160 MHz</span><span class="k">RISC-V single-core</span></div>
+    <div class="stat"><span class="v">6</span><span class="k">Canali PWM</span></div>
+    <div class="stat"><span class="v">2</span><span class="k">UART</span></div>
+    <div class="stat"><span class="v">2.4 GHz</span><span class="k">Wi-Fi / solo BLE</span></div>
+  </div>
+
+  <div class="callout info">
+    <span class="tag">Varianti disponibili</span>
+    <p>
+      Al momento il percorso completo è disponibile per <strong>ESP32-C3</strong> (moduli
+      MINI-1 / MINI-1U e schede DevKitM-1, DevKitC-02 e compatibili). La struttura della sezione
+      è pronta per accogliere altre varianti (S3, C6, …) con la stessa organizzazione in 5 schede.
+    </p>
+  </div>
+
+  <h2>Il percorso in 5 schede (versione ESP32-C3)</h2>
+  <p class="lead">Ogni scheda è autonoma ma ordinata: conviene seguirle in sequenza, proprio come nel sito dell'ESP32 classico. Nessun JavaScript.</p>
+
+  <div class="grid cols-2">
+
+    <a class="toc-card" href="teoria.html">
+      <span class="num">1</span>
+      <h3>Teoria e hardware</h3>
+      <p>Architettura RISC-V, UART0 e USB Serial/JTAG, PWM e ADC1/ADC2, I2C e SPI2, deep sleep con RTC GPIO, tabella dei pin e confronto con l'ESP32 classico.</p>
+    </a>
+
+    <a class="toc-card" href="configurazione.html">
+      <span class="num">2</span>
+      <h3>Configurazione dell'ESP32-C3</h3>
+      <p>Driver USB o CDC nativo, modalità download, firmware <code class="inline">ESP32_GENERIC_C3</code> da scrivere a <code class="inline">0x0</code>, verifica con Thonny/PuTTY e <code class="inline">mpremote</code>.</p>
+    </a>
+
+    <a class="toc-card" href="rete.html">
+      <span class="num">3</span>
+      <h3>Rete e Wi-Fi</h3>
+      <p>Connessione manuale e automatica (<code class="inline">boot.py</code>), modalità Access Point, comandi di rete, MAC, scan, IP statico e test di connettività.</p>
+    </a>
+
+    <a class="toc-card" href="micropython.html">
+      <span class="num">4</span>
+      <h3>MicroPython</h3>
+      <p>REPL UART0/USB, moduli <code class="inline">machine</code>, <code class="inline">esp</code> ed <code class="inline">esp32</code> sul C3, API disponibili e assenti, <code class="inline">boot.py</code> e <code class="inline">main.py</code>.</p>
+    </a>
+
+    <a class="toc-card" href="esempi.html">
+      <span class="num">5</span>
+      <h3>Esempi pratici</h3>
+      <p>LED RGB integrato su GPIO8, LED su breadboard, dissolvenza PWM, risveglio dal deep sleep da pulsante su GPIO0 e web server con Microdot.</p>
+    </a>
+
+    <a class="toc-card" href="teoria.html#confronto">
+      <span class="num">≠</span>
+      <h3>Differenze con l'ESP32 classico</h3>
+      <p>Tabella comparativa: CPU, RAM, GPIO, periferiche, indirizzo del firmware, REPL e limiti del C3. Da leggere prima di riutilizzare esempi del sito principale.</p>
+    </a>
+
+  </div>
+
+  <h2>Di cosa hai bisogno</h2>
+  <div class="grid cols-3">
+    <div class="card"><h4>Hardware</h4><p class="small">Una scheda <strong>ESP32-C3</strong> (DevKitM-1, DevKitC-02, SuperMini, Xiao…): il pinout cambia da scheda a scheda.</p></div>
+    <div class="card"><h4>Cavo dati</h4><p class="small">Cavo USB <strong>dati</strong>, non solo di ricarica: è l'errore più comune.</p></div>
+    <div class="card"><h4>PC + strumenti</h4><p class="small"><code class="inline">esptool</code>, <code class="inline">mpremote</code> e Thonny (anche solo con <code class="inline">pip</code>, senza Anaconda).</p></div>
+  </div>
+
+  <h2>Riferimento rapido pin (ESP32-C3-MINI-1 / DevKitM-1)</h2>
+  <div class="callout info">
+    <span class="tag">Da tenere a portata di mano</span>
+    <p>Tabella sintetica dei pin ESP32-C3. La versione completa, con note d'uso e strapping, è nella <a href="teoria.html#pin">scheda di teoria</a>.</p>
+  </div>
+  <div class="table-scroll">
+  <table>
+    <thead>
+      <tr><th>Periferica</th><th>Pin</th><th>Note</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GPIO esposti sul modulo</td><td>0–10, 18, 19, 20, 21</td><td>15 GPIO; <code class="inline">GPIO12</code>–<code class="inline">17</code> sono della flash integrata e non esposti</td></tr>
+      <tr><td>Pin strapping</td><td>2, 8, 9</td><td>2 alto consigliato, 9 alto = avvio normale / basso = download, 8 controlla la stampa ROM</td></tr>
+      <tr><td>ADC1 (calibrato)</td><td>0–4</td><td>Usare questi per le misure analogiche</td></tr>
+      <tr><td>ADC2 (non calibrato)</td><td>5</td><td>Non affidabile su alcune revisioni del chip (errata)</td></tr>
+      <tr><td>UART0 (REPL)</td><td>TX = 21, RX = 20</td><td>Diverso dall'ESP32 classico (1 / 3)</td></tr>
+      <tr><td>USB Serial/JTAG</td><td>18 (D−), 19 (D+)</td><td>CDC/ACM nativa + JTAG; se riusati come GPIO, l'USB si disabilita</td></tr>
+      <tr><td>GPIO RTC (deep sleep)</td><td>0–5</td><td>Solo questi possono mantenere stato e risvegliare dal deep sleep</td></tr>
+      <tr><td>LED RGB integrato</td><td>8 (DevKitM-1 / DevKitC-02)</td><td>WS2812; <code class="inline">GPIO8</code> è anche strapping</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout tip">
+    <span class="tag">Sicurezza</span>
+    <p>Non pubblicare mai SSID e password reali negli esempi condivisi o nel controllo di versione: usa placeholder come <code class="inline">"SSID"</code> / <code class="inline">"PASSWORD"</code>.</p>
+  </div>
+
+  <h2>Approfondimenti del repository</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h4>Guida completa ESP32-C3</h4>
+      <p class="small"><a href="../dir_work/teoria_esp32c3.md">dir_work/teoria_esp32c3.md</a> — datasheet, pin, periferiche, PCB, troubleshooting e 11 esercizi.</p>
+    </div>
+    <div class="card">
+      <h4>Verifica e approfondimenti</h4>
+      <p class="small"><a href="../dir_work/teoria_esp32c3_approfondimenti.md">dir_work/teoria_esp32c3_approfondimenti.md</a> — confronto, errata, revisioni chip, supporto MicroPython, sicurezza e fonti.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <p>Sezione Varianti ESP · materiale didattico ESP32-C3 + MicroPython · sito statico senza JavaScript</p>
+  <p>
+    <a href="../index.html">Sito ESP32 classico</a> ·
+    <a href="index.html">Home C3</a> ·
+    <a href="teoria.html">Teoria</a> ·
+    <a href="configurazione.html">Configurazione</a> ·
+    <a href="rete.html">Rete</a> ·
+    <a href="micropython.html">MicroPython</a> ·
+    <a href="esempi.html">Esempi</a>
+  </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scegli il dispositivo — ESP32 + MicroPython</title>
+<meta name="description" content="Seleziona il modello di ESP32 in uso per accedere alla guida corrispondente: ESP32 classico oppure ESP32-C3. Include una raccolta di curiosità e approfondimenti.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">ESP</span>
+      <span>ESP32 · MicroPython<small>Guida passo-passo</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigazione principale">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="teoria.html">Teoria</a>
+      <a href="configurazione.html">Configurazione</a>
+      <a href="rete.html">Rete</a>
+      <a href="micropython.html">MicroPython</a>
+      <a href="esempi.html">Esempi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">Home</a> / Scegli il dispositivo</p>
+
+  <section class="hero">
+    <span class="eyebrow">Bivio · Scegli la tua scheda</span>
+    <h1>Quale <span class="hl">ESP32</span> hai sul tavolo?</h1>
+    <p class="lead">
+      Il sito principale è dedicato all'<strong>ESP32 classico</strong>, mentre la sezione
+      <strong>Varianti ESP</strong> riprende lo stesso percorso per l'<strong>ESP32-C3</strong>.
+      Indica il modello che stai usando per andare subito alla guida giusta: mescolare pin,
+      indirizzi di flash e API delle due famiglie è il modo più rapido per bloccare una scheda.
+    </p>
+  </section>
+
+  <h2 id="selettore">1. Seleziona il modello</h2>
+  <p class="lead">Scrivi il modello o il nome della scheda (oppure scegli direttamente una delle card qui sotto, che funzionano anche senza JavaScript).</p>
+
+  <div class="card">
+    <form id="form-modello" autocomplete="off">
+      <label for="modello"><strong>Modello o scheda in uso</strong></label>
+      <div class="chips">
+        <input id="modello" class="modello-input" name="modello" type="text" list="modelli"
+               placeholder="es. ESP32-C3, DevKitM-1, ESP32 classico, Xiao…">
+        <datalist id="modelli">
+          <option value="ESP32 classico (DevKit v1 / WROOM / WROVER)">
+          <option value="ESP32-C3 (DevKitM-1 / MINI-1 / MINI-1U)">
+          <option value="ESP32-C3 (DevKitC-02 / SuperMini / Xiao ESP32C3)">
+          <option value="ESP32-S3">
+          <option value="ESP32-S2">
+          <option value="ESP32-C6">
+        </datalist>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" type="submit">Vai alla guida →</button>
+        <button class="btn" type="button" id="pulisci">Pulisci</button>
+      </div>
+    </form>
+
+    <div class="callout info" id="esito" aria-live="polite">
+      <span class="tag">Risultato</span>
+      <p id="esito-testo">Digita un modello oppure scegli una card qui sotto. Per ora sono disponibili i percorsi completi per <strong>ESP32 classico</strong> ed <strong>ESP32-C3</strong>.</p>
+      <p id="esito-link" hidden><a class="btn primary" id="destinazione" href="index.html">Apri la guida →</a></p>
+    </div>
+    <p class="small muted">
+      Il campo riconosce parole chiave come <code class="inline">c3</code>, <code class="inline">mini-1</code>,
+      <code class="inline">devkitm</code>, <code class="inline">supermini</code>, <code class="inline">xiao</code>
+      per la sezione C3, e <code class="inline">classico</code>, <code class="inline">wroom</code>,
+      <code class="inline">devkit v1</code> per il sito ESP32 originale.
+    </p>
+  </div>
+
+  <div class="grid cols-2">
+    <a class="toc-card" href="index.html">
+      <span class="num">1</span>
+      <h3>ESP32 classico</h3>
+      <p>Xtensa LX6 dual-core 240 MHz, 3 UART, 2 I2C, DAC, touch, BLE + Bluetooth Classic, firmware a <code class="inline">0x1000</code>. <strong>Il sito principale.</strong></p>
+    </a>
+    <a class="toc-card" href="varianti_esp/index.html">
+      <span class="num">2</span>
+      <h3>ESP32-C3</h3>
+      <p>RISC-V single-core 160 MHz, 15 GPIO sul modulo, USB Serial/JTAG nativa, solo BLE, firmware a <code class="inline">0x0</code>. <strong>Sezione Varianti ESP.</strong></p>
+    </a>
+    <div class="toc-card">
+      <span class="num">…</span>
+      <h3>ESP32-S3 / S2 / C6 e altri</h3>
+      <p>La guida dedicata non è ancora stata scritta. Per il momento puoi partire dai <a href="varianti_esp/teoria.html#confronto">concetti comuni e dal confronto fra famiglie</a> e adattare pin e firmware al datasheet della tua scheda.</p>
+    </div>
+    <a class="toc-card" href="varianti_esp/teoria.html#pin">
+      <span class="num">≠</span>
+      <h3>Non sai che modello è?</h3>
+      <p>Confronta le caratteristiche (CPU, GPIO, UART, USB, indirizzo di flash) nelle <a href="varianti_esp/teoria.html#confronto">tabelle comparative</a> o controlla la serigrafia della scheda.</p>
+    </a>
+  </div>
+
+  <!-- EASTER EGG -->
+  <h2 id="easter-egg">2. Easter egg · argomenti da approfondire</h2>
+  <p class="lead">
+    Per non lasciare questa pagina con un solo campo di testo e una label, ecco una raccolta di
+    spunti: metà sono <strong>utili e divertenti</strong>, metà sono <strong>completamente inutili</strong>
+    ma hanno il merito di far sorridere davanti a un datasheet. Clicca su una card per scoprirla.
+  </p>
+
+  <div class="chips">
+    <span class="chip">24 card</span>
+    <span class="chip">12 utili e divertenti</span>
+    <span class="chip">12 completamente inutili</span>
+    <span class="chip">Nessun JavaScript richiesto per leggerle</span>
+  </div>
+
+  <h3>Utili (e un po' divertenti)</h3>
+  <div class="grid cols-3">
+
+    <div class="card"><details>
+      <summary>Il cavo che sembra USB e non lo è</summary>
+      <p class="small">Un cavo di sola ricarica alimenta la scheda ma non apre alcuna porta COM. Se il dispositivo non compare in Gestione dispositivi, il primo sospettato è sempre il cavo, non il driver.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>GPIO6–GPIO11: il quartiere interdetto</summary>
+      <p class="small">Sull'ESP32 classico sono riservati alla flash SPI interna. Usarli come GPIO è il modo più rapido per vedere la scheda smettere di avviarsi. Sul C3 la mappa è diversa: <code class="inline">GPIO12</code>–<code class="inline">17</code> sono interni al modulo.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>0x1000 contro 0x0</summary>
+      <p class="small">Due numeri, due famiglie: l'ESP32 classico vuole il firmware a <code class="inline">0x1000</code>, l'ESP32-C3 a <code class="inline">0x0</code>. Sbagliare indirizzo non dà errore: dà una scheda muta.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Perché il LED RGB è su GPIO8</summary>
+      <p class="small">Su DevKitM-1 e DevKitC-02 c'è un WS2812 su <code class="inline">GPIO8</code>, comandato con <code class="inline">neopixel</code>. È anche strapping pin: un circuito esterno che lo forza all'accensione può cambiare il comportamento del boot.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>D0, A0, TX: le etichette che mentono</summary>
+      <p class="small">Su SuperMini, Xiao ESP32C3 e molte schede di terze parti le serigrafie non corrispondono ai numeri GPIO. In MicroPython si usa sempre <code class="inline">Pin(3)</code>, mai <code class="inline">Pin('D0')</code> o il numero del pin fisico.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Il termometro che misura sé stesso</summary>
+      <p class="small"><code class="inline">esp32.mcu_temperature()</code> legge il sensore interno del die in °C, non l'aria della stanza: con il Wi-Fi attivo la lettura sale anche di parecchi gradi. Per l'ambiente serve un sensore esterno.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>4,7 kΩ: la resistenza invisibile</summary>
+      <p class="small">L'I2C ha bisogno di pull-up esterne verso 3,3 V (4,7 kΩ sono un buon punto di partenza, 2,2 kΩ su bus lunghi o veloci). Le resistenze interne del C3 (~45 kΩ) non bastano per un bus affidabile.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>La sveglia che non esiste</summary>
+      <p class="small">Chi arriva dall'ESP32 classico cerca <code class="inline">wake_on_ext0()</code> sul C3 e non lo trova. Il C3 ha solo i pin RTC <code class="inline">GPIO0</code>–<code class="inline">GPIO5</code> e usa <code class="inline">esp32.wake_on_gpio()</code>.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Il 3,3 V è una promessa</summary>
+      <p class="small">I GPIO non tollerano 5 V e possono erogare al massimo 20 mA (40 mA su <code class="inline">GPIO18</code>/<code class="inline">19</code> del C3). Un LED con resistenza da 220 Ω sta bene; una striscia LED o un relè no.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>L'eFuse è un tatuaggio</summary>
+      <p class="small">Gli eFuse si programmano una sola volta. Abilitare secure boot o flash encryption con <code class="inline">espefuse.py</code> è irreversibile: prima di farlo, avere un backup e una procedura chiara è obbligatorio.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Quando il Wi-Fi ruba l'ADC</summary>
+      <p class="small">Sull'ESP32 classico l'ADC2 è in conflitto con il Wi-Fi e va evitato quando la radio è attiva. Sul C3 il motivo per evitare ADC2 (<code class="inline">GPIO5</code>) è diverso: errata su alcune revisioni e assenza di calibrazione di fabbrica.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Decifrare la sigla N4X / H4X / U / -A</summary>
+      <p class="small">N = –40…85 °C, H = –40…105 °C, 4 = 4 MB di flash, X = revisione v1.1, U = antenna esterna (MINI-1U), -A = AWS IoT ExpressLink con secure boot attivo e <strong>non riprogrammabile</strong>.</p>
+    </details></div>
+
+  </div>
+
+  <h3>Completamente inutili (ma simpatici)</h3>
+  <div class="grid cols-3">
+
+    <div class="card"><details>
+      <summary>Il vero capo della scheda</summary>
+      <p class="small">Non è il processore: è il piccolo regolatore 3,3 V. Lavora in silenzio, non compare in nessun esempio di blink e se decide di stancarsi tutto il resto diventa un fermacarte.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>L'antenna ha personalità</summary>
+      <p class="small">Basta avvicinare un dito, un cavo o un piano di massa sbagliato e il Wi-Fi perde qualche dBm. Il datasheet lo dice con serietà: l'antenna è un pezzo di rame molto suscettibile alle vicinanze.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Il WS2812 ha più charisma del GPIO</summary>
+      <p class="small">Un LED normale si accende con un bit; un WS2812 pretende 24 bit, un timing preciso e un protocollo dedicato per decidere se essere rosso o verde. In cambio fa il arcobaleno.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Un firmware pesa quanto una foto</summary>
+      <p class="small">Il binario MicroPython occupa circa 1–2 MB dei 4 MB di flash: il resto diventa filesystem per <code class="inline">boot.py</code>, <code class="inline">main.py</code>, librerie e un po' di dati. Una foto di vacanza del 2005 pesa più di tutto il sistema operativo.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>La REPL sembra un film anni '80</summary>
+      <p class="small"><code class="inline">&gt;&gt;&gt; _</code>, <kbd>Ctrl</kbd>+<kbd>C</kbd> per fermare tutto, <kbd>Ctrl</kbd>+<kbd>D</kbd> per ripartire: il terminale più minimalista del mondo, ancora più vecchio di chi lo usa. Se poi lo sposti nel browser diventa <a href="webrepl.html">WebREPL</a> e sembra ancora più un film.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Il pulsante BOOT come rito di iniziazione</summary>
+      <p class="small">Tenerlo premuto mentre si preme RST è il gesto che tutti imparano al primo flashing fallito. Sul C3 in realtà spesso non serve, perché la USB nativa entra da sola in download mode: lo si fa per scaramanzia.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Se i GPIO fossero un condominio</summary>
+      <p class="small">I pin strapping sono i portieri che decidono chi entra al risveglio; i pin RTC sono il turno di notte che resta sveglio nel deep sleep; i pin FSPI sono il garage dove passa la flash; GPIO18/19 hanno la chiave della porta USB.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>La classifica ufficiale dei colori WS2812</summary>
+      <p class="small">1) ciano, 2) viola, 3) un verde un po' troppo acido, 4) rosso da Arduino, 5) bianco accecante a intensità 255. Classifica completamente arbitraria, redatta senza alcun criterio fotografico.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>La legge di Murphy del breadboard</summary>
+      <p class="small">Il jumper che non fa contatto è sempre quello sotto il sensore, il LED si accende al contrario solo dopo averlo saldato, e il corto si verifica esattamente quando hai già richiuso il coperchio.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Il pin 0 non è il pin numero 0</summary>
+      <p class="small">Sul connettore di una scheda il primo pin fisico quasi mai è GPIO0: ci sono GND, 3V3, EN e RST prima di arrivare ai GPIO. Il numero scritto sullo schema e quello da passare a <code class="inline">Pin()</code> vivono in due universi paralleli.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Il datasheet come romanzo</summary>
+      <p class="small">Oltre 300 pagine, tabelle di timings e caratteristiche a –40 °C e 125 °C che non vedranno mai la luce di una breadboard. Eppure a pagina 2.6 si trova l'unica frase che ti salva il prototipo: «do not use the pins connected to in-package flash».</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Archeologia dei nomi del repository</summary>
+      <p class="small"><code class="inline">dir_work</code>, <code class="inline">work_in_progress</code>, <code class="inline">attività/step1</code>… quattro modi diversi di dire «qui c'è roba che funziona, più o meno». Un inventario perfetto della vita reale di un progetto.</p>
+    </details></div>
+
+  </div>
+
+  <div class="callout tip">
+    <span class="tag">Nota tecnica</span>
+    <p>Il campo di selezione usa un piccolo script solo per suggerire il percorso in base al testo digitato; <strong>tutti i link e le card di questa pagina funzionano anche con JavaScript disattivato</strong>.</p>
+  </div>
+
+  <nav class="pager">
+    <a href="index.html"><span class="dir">← Indietro</span>Home</a>
+    <a href="varianti_esp/index.html"><span class="dir">Avanti →</span>Sezione Varianti ESP (C3)</a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <p>Materiale didattico ESP32 + MicroPython · sito statico</p>
+  <p>
+    <a href="index.html">Home</a> ·
+    <a href="scegli_dispositivo.html">Scegli il dispositivo</a> ·
+    <a href="teoria.html">Teoria</a> ·
+    <a href="configurazione.html">Configurazione</a> ·
+    <a href="rete.html">Rete</a> ·
+    <a href="micropython.html">MicroPython</a> ·
+    <a href="webrepl.html">WebREPL</a> ·
+    <a href="esempi.html">Esempi</a>
+  </p>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('form-modello');
+  var input = document.getElementById('modello');
+  var esitoTesto = document.getElementById('esito-testo');
+  var esitoLink = document.getElementById('esito-link');
+  var destinazione = document.getElementById('destinazione');
+  var pulisci = document.getElementById('pulisci');
+
+  var regole = [
+    { re: /c3|mini-?1|devkitm|devkitc-?02|supermini|xiao|esp32-c3/i,
+      url: 'varianti_esp/index.html',
+      label: 'Apri la guida ESP32-C3 →',
+      testo: 'Hai selezionato un <strong>ESP32-C3</strong>: apri la sezione Varianti ESP con teoria, configurazione, rete, MicroPython ed esempi adattati al C3.' },
+    { re: /s3|s2|c6|h2|c2/i,
+      url: 'varianti_esp/teoria.html#confronto',
+      label: 'Vedi il confronto fra famiglie →',
+      testo: 'La guida dedicata per questo modello <strong>non è ancora disponibile</strong>: puoi intanto consultare le differenze fra le famiglie ESP32 e i concetti comuni.' },
+    { re: /classico|originale|wroom|wrover|devkit ?v1|xtensa|esp32(?:\s|$)/i,
+      url: 'index.html',
+      label: 'Apri il sito ESP32 classico →',
+      testo: 'Hai selezionato l\'<strong>ESP32 classico</strong>: il sito principale contiene il percorso completo in 5 schede.' }
+  ];
+
+  function mostra(testo, url, label) {
+    esitoTesto.innerHTML = testo;
+    if (url) {
+      destinazione.setAttribute('href', url);
+      destinazione.textContent = label;
+      esitoLink.hidden = false;
+    } else {
+      esitoLink.hidden = true;
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!v) {
+      mostra('Digita un modello oppure scegli direttamente una delle card sopra.', null);
+      input.focus();
+      return;
+    }
+    for (var i = 0; i < regole.length; i++) {
+      if (regole[i].re.test(v)) {
+        mostra(regole[i].testo, regole[i].url, regole[i].label);
+        return;
+      }
+    }
+    mostra('Modello <strong>' + v.replace(/[<>&"]/g, '') + '</strong> non riconosciuto: scegli una delle card sopra (ESP32 classico o ESP32-C3) oppure consulta il <a href="varianti_esp/teoria.html#confronto">confronto fra famiglie</a>.', null);
+  });
+
+  pulisci.addEventListener('click', function () {
+    input.value = '';
+    mostra('Digita un modello oppure scegli una card qui sotto. Per ora sono disponibili i percorsi completi per <strong>ESP32 classico</strong> ed <strong>ESP32-C3</strong>.', null);
+    input.focus();
+  });
+})();
+</script>
+
+</body>
+</html>

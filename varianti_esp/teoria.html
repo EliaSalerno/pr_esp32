@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scheda 1 · Teoria e hardware (ESP32-C3) — Varianti ESP</title>
+<meta name="description" content="Architettura, periferiche e specifiche tecniche dell'ESP32-C3 con MicroPython: RISC-V single-core, UART0 e USB Serial/JTAG, PWM e ADC, I2C/SPI2, deep sleep e confronto con l'ESP32 classico.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="logo">ESP</span>
+      <span>Varianti ESP · ESP32-C3<small>← Torna al sito ESP32 classico</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigazione della sezione">
+      <a href="index.html">Home C3</a>
+      <a href="teoria.html" aria-current="page">Teoria</a>
+      <a href="configurazione.html">Configurazione</a>
+      <a href="rete.html">Rete</a>
+      <a href="micropython.html">MicroPython</a>
+      <a href="esempi.html">Esempi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">Sito ESP32 classico</a> / <a href="index.html">Varianti ESP · Home C3</a> / Scheda 1 — Teoria e hardware</p>
+
+  <div class="page-grid">
+    <aside class="side">
+      <h4>In questa scheda</h4>
+      <a href="#perche">Perché ESP32-C3 + MicroPython</a>
+      <a href="#architettura">1. Architettura e calcolo</a>
+      <a href="#uart">2. UART e USB Serial/JTAG</a>
+      <a href="#analogico">3. PWM e ADC</a>
+      <a href="#bus">4. Bus I2C e SPI</a>
+      <a href="#energia">5. Energia e deep sleep</a>
+      <a href="#pin">6. Tabella dei pin</a>
+      <a href="#confronto">7. Confronto con ESP32 classico</a>
+      <a href="#approfondimenti">Approfondimenti proposti</a>
+    </aside>
+
+    <div>
+      <h1>Teoria e hardware dell'ESP32-C3</h1>
+      <p class="lead">
+        Prima di scrivere una riga di codice conviene capire <em>cosa</em> stiamo programmando.
+        Questa scheda riassume l'architettura dell'ESP32-C3, le sue periferiche e i vincoli da
+        conoscere per progettare in modo affidabile, riprendendo lo schema della
+        <a href="../teoria.html">scheda di teoria dell'ESP32 classico</a>.
+      </p>
+
+      <div class="callout deep" id="perche">
+        <span class="tag">Il punto di partenza</span>
+        <p>
+          L'<strong>ESP32-C3</strong> è la variante RISC-V a basso costo e basso consumo della famiglia
+          ESP32: CPU single-core a 160 MHz, Wi-Fi 2,4 GHz, BLE 5, 15 GPIO esposti sul modulo
+          <strong>MINI-1 / MINI-1U</strong> e <strong>USB Serial/JTAG nativa</strong>. Scegliere
+          MicroPython riduce la complessità dello sviluppo bare-metal, mantenendo il controllo
+          dell'hardware grazie ai moduli <code class="inline">machine</code>,
+          <code class="inline">esp</code> ed <code class="inline">esp32</code>.
+        </p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="v">160 MHz</span><span class="k">RISC-V single-core</span></div>
+        <div class="stat"><span class="v">Wi-Fi</span><span class="k">+ solo BLE</span></div>
+        <div class="stat"><span class="v">4 MB</span><span class="k">Flash integrata</span></div>
+        <div class="stat"><span class="v">400 KB</span><span class="k">SRAM (+16 KB cache)</span></div>
+      </div>
+
+      <!-- 1 -->
+      <h2 id="architettura">1. Architettura centrale e gestione del calcolo</h2>
+      <p>
+        L'ESP32-C3 monta una CPU <strong>RISC-V RV32IMC single-core</strong> fino a 160 MHz
+        (frequenza fissa di default: 160 MHz). Rispetto all'ESP32 classico ha meno RAM e una sola
+        UART/I2C/SPI libera, ma consumi più bassi e una USB nativa. Con
+        <code class="inline">machine.freq()</code> si legge la frequenza operativa; in produzione
+        è prassi silenziare i log del vendor per avere una console pulita.
+      </p>
+      <pre><code>import machine
+import esp
+
+# Silenzia i messaggi di sistema (utile in produzione)
+esp.osdebug(None)
+
+# L'ESP32-C3 è single-core fino a 160 MHz
+print("Frequenza attuale:", machine.freq())</code></pre>
+
+      <h3>Gestione della flash e longevità del dispositivo</h3>
+      <p>
+        Il modulo <code class="inline">esp</code> offre accesso diretto alla flash
+        (<code class="inline">flash_read</code>, <code class="inline">flash_write</code>,
+        <code class="inline">flash_erase</code>). Queste operazioni però <strong>bypassano il wear
+        leveling</strong> del filesystem (VFS) di MicroPython: scrivere in cicli iterativi può
+        esaurire rapidamente la memoria (tipicamente ~100.000 cicli di scrittura per cella).
+        La flash integrata del modulo MINI-1 è da 4 MB (fino a 8 MB nelle varianti), Quad SPI.
+      </p>
+      <div class="callout warn">
+        <span class="tag">Attenzione</span>
+        <p>Per salvare dati in modo persistente preferisci il filesystem (<code class="inline">open()</code>) e limita l'uso diretto di <code class="inline">flash_write</code> ai casi in cui serve davvero.</p>
+      </div>
+      <p class="small muted">
+        La memoria RTC conserva fino a 2048 byte tramite <code class="inline">machine.RTC().memory()</code>
+        nei risvegli da deep sleep; per dati più grandi usa un file sul filesystem.
+      </p>
+
+      <!-- 2 -->
+      <h2 id="uart">2. Sottosistemi di comunicazione seriale: UART e USB</h2>
+      <p>
+        L'ESP32-C3 dispone di <strong>due controller UART hardware</strong> e di una
+        <strong>GPIO matrix</strong> che permette di mappare TX/RX su quasi tutti i pin.
+        Ha inoltre una <strong>USB Serial/JTAG controller</strong> nativa (CDC-ACM + JTAG,
+        12 Mbps) sui pin <code class="inline">GPIO18</code> / <code class="inline">GPIO19</code>:
+        non serve un convertitore USB-UART esterno, anche se molte schede di sviluppo lo montano.
+      </p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Interfaccia</th><th>TX</th><th>RX</th><th>Note architetturali</th></tr></thead>
+        <tbody>
+          <tr><td>UART0</td><td>GPIO 21</td><td>GPIO 20</td><td>REPL e caricamento firmware; <strong>non</strong> GPIO1/GPIO3 come sull'ESP32 classico</td></tr>
+          <tr><td>UART1</td><td>Configurabile</td><td>Configurabile</td><td>Per sensori/moduli seriali tramite GPIO matrix</td></tr>
+          <tr><td>USB Serial/JTAG</td><td>GPIO 18 (D−)</td><td>GPIO 19 (D+)</td><td>CDC/ACM nativa + JTAG; se riusati come GPIO, la funzione USB si disabilita</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small muted">
+        Sui moduli Espressif con flash <em>in-package</em> i pin FSPI (<code class="inline">GPIO2</code>, <code class="inline">4</code>, <code class="inline">5</code>, <code class="inline">6</code>, <code class="inline">7</code>, <code class="inline">10</code>)
+        sono liberi; su schede di terze parti con flash esterna possono essere occupati. Verifica sempre lo schema della tua scheda.
+      </p>
+
+      <!-- 3 -->
+      <h2 id="analogico">3. Segnali analogici e PWM</h2>
+      <h3>PWM e limitazioni operative</h3>
+      <p>
+        Il controller LED PWM dell'ESP32-C3 supporta <strong>6 canali</strong> con risoluzione fino a
+        <strong>14 bit</strong>. Come sull'ESP32 classico, all'aumentare della frequenza diminuisce
+        la risoluzione del duty cycle.
+      </p>
+      <ul>
+        <li><strong>Capacità hardware:</strong> 16 canali su ESP32 classico, 8 su S2/S3, <strong>6 sulla serie C</strong>.</li>
+        <li><strong>Nessun DAC:</strong> l'ESP32-C3 non ha il DAC a 8 bit (pin 25/26 del classico). Per uscite analogiche serve un DAC esterno o il PWM filtrato.</li>
+      </ul>
+
+      <h3>Precisione ADC: ADC1 sì, ADC2 no</h3>
+      <p>
+        L'ADC a 12 bit è diviso in <strong>ADC1</strong> (<code class="inline">GPIO0</code>–<code class="inline">GPIO4</code>,
+        calibrato in fabbrica) e <strong>ADC2</strong> (un solo canale, <code class="inline">GPIO5</code>).
+        <code class="inline">read_uv()</code> usa i valori eFuse di calibrazione e restituisce
+        <strong>millivolt</strong> (multipli di 1000 µV, risoluzione effettiva 1 mV).
+      </p>
+      <div class="callout danger">
+        <span class="tag">Errore fatale comune</span>
+        <p>Sull'ESP32-C3 l'<strong>ADC2 (GPIO5)</strong> non è calibrato in fabbrica e su alcune revisioni del chip non è operabile (errata Espressif): non è un conflitto con il Wi-Fi come sull'ESP32 classico, ma va evitato per misure affidabili. Usa sempre i pin dell'<strong>ADC1 (GPIO0–GPIO4)</strong>.</p>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Attenuazione MicroPython</th><th>Intervallo lineare (approssimativo)</th></tr></thead>
+        <tbody>
+          <tr><td><code class="inline">ADC.ATTN_0DB</code></td><td>100 mV – 950 mV</td></tr>
+          <tr><td><code class="inline">ADC.ATTN_2_5DB</code></td><td>100 mV – 1250 mV</td></tr>
+          <tr><td><code class="inline">ADC.ATTN_6DB</code></td><td>150 mV – 1750 mV</td></tr>
+          <tr><td><code class="inline">ADC.ATTN_11DB</code></td><td>150 mV – 2450 mV (massima attenuazione hardware ~12 dB)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small muted">
+        Per la temperatura interna del chip usa <code class="inline">esp32.mcu_temperature()</code>
+        (gradi Celsius), non <code class="inline">esp32.raw_temperature()</code> che esiste solo
+        sull'ESP32 classico.
+      </p>
+
+      <!-- 4 -->
+      <h2 id="bus">4. Infrastruttura dei bus: I2C e SPI</h2>
+      <h3>SPI — un solo controller libero</h3>
+      <p>
+        L'ESP32-C3 ha <strong>un solo controller SPI utilizzabile</strong> (SPI2 / FSPI): in
+        MicroPython si istanzia con <code class="inline">machine.SPI(1)</code>. I controller SPI0/SPI1
+        sono riservati alla flash interna. I pin FSPI predefiniti sono
+        <code class="inline">SCK=GPIO6</code>, <code class="inline">MOSI=GPIO7</code>,
+        <code class="inline">MISO=GPIO2</code>, <code class="inline">CS=GPIO10</code>, ma la GPIO
+        matrix permette di remapparli; la GPIO matrix permette anche di instradare
+        il segnale su altri pin, con velocità massime più basse.
+      </p>
+      <h3>I2C — un solo bus hardware</h3>
+      <p>
+        È disponibile <strong>un solo controller I2C</strong> (<code class="inline">I2C(0)</code>),
+        contro i due dell'ESP32 classico. Eseguire <code class="inline">i2c.scan()</code> all'avvio
+        è una buona pratica per validare il bus prima delle operazioni critiche. Servono resistenze
+        di pull-up esterne (tipicamente 4,7 kΩ).
+      </p>
+      <pre><code>from machine import I2C, Pin
+
+# Sull'ESP32-C3 esiste un solo bus I2C: id=0
+i2c = I2C(0, scl=Pin(7), sda=Pin(6), freq=100_000)
+print("Dispositivi trovati:", [hex(a) for a in i2c.scan()])</code></pre>
+      <div class="callout info">
+        <span class="tag">Attenzione ai conflitti</span>
+        <p><code class="inline">GPIO6</code>/<code class="inline">GPIO7</code> sono liberi sulle schede Espressif con flash in-package, ma sono anche <code class="inline">MTCK</code>/<code class="inline">MTDO</code> del JTAG e su schede con FSPI esterna possono essere già impegnati. Controlla il pinout della tua scheda.</p>
+      </div>
+
+      <!-- 5 -->
+      <h2 id="energia">5. Gestione dell'energia e persistenza degli stati</h2>
+      <p>
+        Il Deep-Sleep non è una pausa, ma una <strong>modalità operativa</strong> che richiede una
+        gestione software granulare. L'ESP32-C3 arriva a circa <strong>5 µA</strong> in deep sleep
+        (RTC timer + memoria RTC).
+      </p>
+      <h3>Logica di risveglio e RTC</h3>
+      <p>
+        Al risveglio dal Deep-Sleep l'ESP32-C3 esegue un <strong>reset completo</strong>. Usa
+        <code class="inline">machine.reset_cause()</code> per distinguere un boot da alimentazione da
+        un risveglio programmato tramite RTC. Le sorgenti disponibili sono il <strong>timer RTC</strong>
+        e i <strong>GPIO del dominio RTC (solo <code class="inline">GPIO0</code>–<code class="inline">GPIO5</code>)</strong>
+        tramite <code class="inline">esp32.wake_on_gpio()</code>.
+      </p>
+      <div class="callout danger">
+        <span class="tag">Non esistono su C3</span>
+        <p>Non ci sono <code class="inline">esp32.wake_on_ext0()</code>, <code class="inline">wake_on_ext1()</code>, <code class="inline">wake_on_ulp()</code> né <code class="inline">wake_on_touch()</code>: l'ESP32-C3 non ha ULP, touch capacitivo né EXT0/EXT1. Al loro posto si usa <code class="inline">esp32.wake_on_gpio()</code> sui pin <code class="inline">0</code>–<code class="inline">5</code>.</p>
+      </div>
+      <h3>Persistenza dei livelli logici: Pad Hold</h3>
+      <ol>
+        <li><strong>Pin RTC (<code class="inline">GPIO0</code>–<code class="inline">GPIO5</code>):</strong> mantengono pull-up/down o stato di uscita con <code class="inline">hold=True</code> in <code class="inline">Pin.init()</code>.</li>
+        <li><strong>Pin non RTC:</strong> in deep sleep vanno ad alta impedenza; per mantenerli usare <code class="inline">esp32.gpio_deep_sleep_hold(True)</code> prima di dormire.</li>
+        <li><strong>Efficienza:</strong> prima dello sleep disabilita i pull-up non necessari per evitare perdite parassite; la USB CDC si scollega durante il sonno.</li>
+      </ol>
+      <div class="callout info">
+        <span class="tag">Approfondimento</span>
+        <p>Il deep sleep e il risveglio da pulsante sono mostrati nel concreto nella <a href="esempi.html#deep-sleep">scheda Esempi</a>.</p>
+      </div>
+
+      <!-- 6 -->
+      <h2 id="pin">6. Sintesi delle specifiche hardware (tabella di riferimento)</h2>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Specifica</th><th>Pin / Range</th><th>Note tecniche</th></tr></thead>
+        <tbody>
+          <tr><td>GPIO esposti dal modulo</td><td>0–10, 18, 19, 20, 21</td><td>15 GPIO; <code class="inline">GPIO12</code>–<code class="inline">17</code> sono della flash integrata e non sono distribuiti sul modulo</td></tr>
+          <tr><td>Pin strapping</td><td>2, 8, 9</td><td>2 alto consigliato, 8 = 0 abilita la stampa ROM su UART0, 9 alto = boot / basso = download; hold 3 ms</td></tr>
+          <tr><td>ADC1 (calibrato)</td><td>0–4</td><td>Consigliati per misure analogiche</td></tr>
+          <tr><td>ADC2 (non calibrato)</td><td>5</td><td>Errata su alcune revisioni: evitare</td></tr>
+          <tr><td>JTAG hardware</td><td>4–7</td><td><code class="inline">MTMS</code>, <code class="inline">MTDI</code>, <code class="inline">MTCK</code>, <code class="inline">MTDO</code></td></tr>
+          <tr><td>I2C (bus 0)</td><td>SDA=6, SCL=7 (liberi)</td><td>Un solo controller; verificare l'uso FSPI della propria scheda</td></tr>
+          <tr><td>SPI2 / FSPI</td><td>SCK=6, MOSI=7, MISO=2, CS=10</td><td><code class="inline">machine.SPI(1)</code>; SPI0/1 riservati alla flash</td></tr>
+          <tr><td>UART0 (REPL)</td><td>TX = 21, RX = 20</td><td>Diverso dall'ESP32 classico (1 / 3)</td></tr>
+          <tr><td>USB Serial/JTAG</td><td>D− = 18, D+ = 19</td><td>CDC/ACM nativa; corrente massima 40 mA su questi due pad</td></tr>
+          <tr><td>GPIO RTC (deep sleep)</td><td>0–5</td><td>Solo questi risvegliano dal deep sleep</td></tr>
+          <tr><td>Corrente massima per GPIO</td><td>20 mA (40 mA su 18/19)</td><td>Non alimentare carichi pesanti direttamente dai pin</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout warn">
+        <span class="tag">Pinout della scheda</span>
+        <p>Questa tabella vale per il <strong>modulo ESP32-C3-MINI-1 / MINI-1U</strong> e per le schede Espressif (DevKitM-1, DevKitC-02). Su SuperMini, Xiao ESP32C3 e altre schede di terze parti le etichette <code class="inline">D0</code>/<code class="inline">A0</code> non corrispondono ai numeri GPIO: scarica sempre lo schema del produttore.</p>
+      </div>
+
+      <!-- 7 CONFRONTO -->
+      <h2 id="confronto">7. Confronto con l'ESP32 classico</h2>
+      <p>La <a href="../teoria.html#pin">tabella pin del sito principale</a> si riferisce all'<strong>ESP32 classico</strong>. Ecco cosa cambia sull'ESP32-C3:</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Caratteristica</th><th>ESP32 classico</th><th>ESP32-C3</th></tr></thead>
+        <tbody>
+          <tr><td>CPU</td><td>Xtensa LX6 dual-core fino a 240 MHz</td><td>RISC-V RV32IMC single-core fino a 160 MHz</td></tr>
+          <tr><td>ROM / SRAM</td><td>448 KB / 520 KB</td><td>384 KB / 400 KB (+16 KB cache)</td></tr>
+          <tr><td>GPIO</td><td>fino a 34</td><td>22 sul chip, <strong>15 sul modulo MINI-1</strong></td></tr>
+          <tr><td>ADC</td><td>12 bit, 2 blocchi (ADC2 in conflitto col Wi-Fi)</td><td>12 bit, 5 canali ADC1 + 1 ADC2 (errata, non calibrato)</td></tr>
+          <tr><td>DAC / Touch / ULP</td><td>DAC a 8 bit, 10 canali touch, ULP</td><td><strong>assenti</strong></td></tr>
+          <tr><td>UART / I2C / SPI liberi</td><td>3 / 2 / 2</td><td>2 / 1 / 1 (SPI2)</td></tr>
+          <tr><td>LED PWM / RMT</td><td>16 canali / 8 TX + 8 RX</td><td>6 canali (14 bit) / 2 TX + 2 RX</td></tr>
+          <tr><td>USB</td><td>solo UART + bridge esterno</td><td><strong>USB Serial/JTAG nativa</strong> (GPIO18/19)</td></tr>
+          <tr><td>Radio</td><td>Wi-Fi + Bluetooth Classic e BLE</td><td>Wi-Fi + <strong>solo BLE 5</strong></td></tr>
+          <tr><td>Deep sleep</td><td>~10 µA (chip)</td><td>~5 µA (RTC timer + RTC memory)</td></tr>
+          <tr><td>Indirizzo firmware</td><td><code class="inline">0x1000</code></td><td><strong><code class="inline">0x0</code></strong></td></tr>
+          <tr><td>UART0 (REPL)</td><td>TX=1, RX=3</td><td>TX=21, RX=20</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout tip">
+        <span class="tag">Prima di riutilizzare uno script</span>
+        <p>Non usare <code class="inline">machine.TouchPad</code>, <code class="inline">machine.DAC</code>, <code class="inline">esp32.ULP()</code>, <code class="inline">wake_on_ext0()</code> o due bus I2C su C3, e ricorda che <code class="inline">machine.CAN</code> non è implementato nel port MicroPython ufficiale anche se il chip ha il controller TWAI.</p>
+      </div>
+
+      <!-- APPROFONDIMENTI -->
+      <h2 id="approfondimenti">Approfondimenti proposti</h2>
+      <details>
+        <summary>Revisioni del chip, varianti dei moduli ed errata</summary>
+        <p>Le revisioni note sono <strong>v0.4</strong> (moduli <code class="inline">N4</code>, <code class="inline">H4</code>) e <strong>v1.1</strong> (<code class="inline">N4X</code>, <code class="inline">H4X</code>, ~10 KB di SRAM in più per l'utente, consigliate per nuovi progetti). Il suffisso <code class="inline">U</code> indica antenna esterna (MINI-1U); <code class="inline">-A</code> indica moduli preprogrammati AWS IoT ExpressLink con secure boot e flash encryption attivi e <strong>non riprogrammabili</strong>. Il firmware del repository richiede silicon revision ≥ 3 (<code class="inline">CONFIG_ESP32C3_REV_MIN_3=y</code>).</p>
+      </details>
+      <details>
+        <summary>Strapping pin e modalità di avvio</summary>
+        <p><code class="inline">GPIO2</code>: alto consigliato contro glitch; <code class="inline">GPIO8</code>: se 0 abilita la stampa dei messaggi ROM su UART0; <code class="inline">GPIO9</code>: pull-up debole = 1 (boot SPI normale), se 0 entra in <strong>Joint Download Boot</strong> via UART0 o USB Serial/JTAG. I livelli vanno mantenuti stabili per almeno <strong>3 ms</strong> dopo <code class="inline">CHIP_EN</code> alto.</p>
+      </details>
+      <details>
+        <summary>Sicurezza: secure boot, flash encryption, eFuse</summary>
+        <p>Gli eFuse sono programmabili <strong>una sola volta</strong> e contengono chiavi e bit di configurazione irreversibili. Secure Boot v2 e Flash Encryption si configurano con <code class="inline">espefuse.py</code> / <code class="inline">espsecure.py</code> (non da MicroPython). Non inserire mai credenziali reali nel codice versionato: usa <code class="inline">"SSID"</code> / <code class="inline">"PASSWORD"</code>.</p>
+      </details>
+      <details>
+        <summary>Materiale del repository ed esercizi completi</summary>
+        <p>La guida estesa con 11 esercizi è <a href="../dir_work/teoria_esp32c3.md">dir_work/teoria_esp32c3.md</a>; verifica, confronto, revisioni chip, API MicroPython, partizioni/OTA e fonti ufficiali sono in <a href="../dir_work/teoria_esp32c3_approfondimenti.md">dir_work/teoria_esp32c3_approfondimenti.md</a>.</p>
+      </details>
+      <details>
+        <summary>Approfondimenti generali del sito ESP32 classico</summary>
+        <p>Per i concetti comuni a tutta la famiglia (flash, wear leveling, concetti di REPL e rete) vedi la <a href="../teoria.html#approfondimenti">scheda Teoria del sito principale</a> e il volume <a href="../teoria/intro/ESP32_MicroPython_IoT_Essentials.pdf">ESP32 — MicroPython IoT Essentials (PDF)</a>.</p>
+      </details>
+
+      <nav class="pager">
+        <a href="index.html"><span class="dir">← Indietro</span>Home C3</a>
+        <a href="configurazione.html"><span class="dir">Avanti →</span>Configurazione dell'ESP32-C3</a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <p>Sezione Varianti ESP · materiale didattico ESP32-C3 + MicroPython · sito statico senza JavaScript</p>
+  <p>
+    <a href="../index.html">Sito ESP32 classico</a> ·
+    <a href="index.html">Home C3</a> ·
+    <a href="teoria.html">Teoria</a> ·
+    <a href="configurazione.html">Configurazione</a> ·
+    <a href="rete.html">Rete</a> ·
+    <a href="micropython.html">MicroPython</a> ·
+    <a href="esempi.html">Esempi</a>
+  </p>
+</footer>
+
+</body>
+</html>

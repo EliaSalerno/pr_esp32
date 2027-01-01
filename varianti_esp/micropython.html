@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scheda 4 · MicroPython (ESP32-C3) — Varianti ESP</title>
+<meta name="description" content="MicroPython sull'ESP32-C3: REPL UART0 e USB CDC, moduli machine, esp ed esp32, API disponibili e assenti nel firmware v1.28.0, boot.py e main.py.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="logo">ESP</span>
+      <span>Varianti ESP · ESP32-C3<small>← Torna al sito ESP32 classico</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigazione della sezione">
+      <a href="index.html">Home C3</a>
+      <a href="teoria.html">Teoria</a>
+      <a href="configurazione.html">Configurazione</a>
+      <a href="rete.html">Rete</a>
+      <a href="micropython.html" aria-current="page">MicroPython</a>
+      <a href="esempi.html">Esempi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">Sito ESP32 classico</a> / <a href="index.html">Varianti ESP · Home C3</a> / Scheda 4 — MicroPython</p>
+
+  <div class="page-grid">
+    <aside class="side">
+      <h4>In questa scheda</h4>
+      <a href="#cos-e">Cos'è MicroPython</a>
+      <a href="#repl">La REPL (C3)</a>
+      <a href="#moduli">Moduli e API sul C3</a>
+      <a href="#pin">Pin e GPIO</a>
+      <a href="#avvio">boot.py e main.py</a>
+      <a href="#buone">Buone pratiche</a>
+      <a href="#approfondimenti-mp">Approfondimenti</a>
+    </aside>
+
+    <div>
+      <h1>MicroPython sull'ESP32-C3</h1>
+      <p class="lead">
+        MicroPython è l'implementazione di Python 3 ottimizzata per girare su microcontrollori con
+        poca memoria e potenza. Su ESP32-C3 il linguaggio è lo stesso dell'ESP32 classico (vedi la
+        <a href="../micropython.html">scheda MicroPython del sito principale</a>), ma cambiano
+        alcuni moduli e API disponibili nel firmware.
+      </p>
+
+      <h2 id="cos-e">Cos'è MicroPython</h2>
+      <div class="card">
+        <p>
+          MicroPython è un <strong>linguaggio completo ma essenziale</strong>: mantiene la sintassi e
+          gran parte della libreria standard di Python, e aggiunge moduli specifici per l'hardware.
+          Sull'ESP32-C3 i moduli che userai di più sono <code class="inline">machine</code> (pin,
+          bus, timer, sleep), <code class="inline">esp</code> (flash, <code class="inline">osdebug()</code>) ed
+          <code class="inline">esp32</code> (funzioni specifiche del chip: temperatura, partizioni,
+          deep sleep hold, <code class="inline">wake_on_gpio()</code>).
+        </p>
+      </div>
+
+      <div class="grid cols-3">
+        <div class="card"><h4>Vantaggi</h4><p class="small">Nessuna compilazione: scrivi ed esegui subito.</p></div>
+        <div class="card"><h4>Comodo</h4><p class="small">Editing via REPL, seriale o trasferimento file.</p></div>
+        <div class="card"><h4>Potente</h4><p class="small">Accesso diretto a GPIO, PWM, ADC, I2C, SPI, RMT, BLE.</p></div>
+      </div>
+
+      <h2 id="repl">La REPL sull'ESP32-C3</h2>
+      <p>
+        La <strong>REPL</strong> (Read-Eval-Print Loop) è il terminale interattivo di MicroPython.
+        Sull'ESP32-C3 è disponibile su <strong>due vie</strong>: <code class="inline">UART0</code>
+        (<strong>TX = GPIO21, RX = GPIO20</strong>, 115200 baud, tramite un bridge USB-UART esterno)
+        e sulla <strong>USB Serial/JTAG nativa</strong> (<code class="inline">GPIO18</code>/<code class="inline">GPIO19</code>,
+        dispositivo CDC/ACM). Non confondere i pin con quelli dell'ESP32 classico (UART0 = GPIO1/3).
+      </p>
+      <pre class="term"><code>mpremote connect COM3</code></pre>
+      <p>Con il firmware incluso nel repository (<code class="inline">ESP32_GENERIC_C3-20260406-v1.28.0.bin</code>) dovresti vedere un banner tipo:</p>
+      <pre class="term"><code>MicroPython v1.28.0 on 2026-04-06; ESP32_GENERIC_C3 module with ESP32C3
+Type "help()" for more information.
+&gt;&gt;&gt; _</code></pre>
+
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Scorciatoia</th><th>Effetto</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>C</kbd></td><td>Interrompe lo script in esecuzione</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>Soft reset della scheda</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>E</kbd></td><td>Paste mode: incolla un blocco di codice</td></tr>
+          <tr><td><kbd>Tab</kbd></td><td>Completamento automatico dei nomi</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>]</kbd></td><td>Esce dalla REPL di mpremote</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="tag">Perché preferire i file .py</span>
+        <p>Incollare più righe nella REPL è rischioso: le indentazioni si rompono, i caratteri
+        possono sporcarsi e la connessione può chiudersi. Per programmi veri usa un file
+        <code class="inline">.py</code> e trasferiscilo con <code class="inline">mpremote fs cp</code>.</p>
+      </div>
+
+      <h2 id="moduli">Moduli e API sul firmware del repository</h2>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Modulo / API</th><th>Disponibile su C3 (v1.28.0)</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><code class="inline">machine</code></td><td>Sì</td><td><code class="inline">Pin</code>, <code class="inline">PWM</code> (6 canali), <code class="inline">UART(0/1)</code>, <code class="inline">I2C(0)</code>, <code class="inline">SPI(1)</code>, <code class="inline">Timer</code>, <code class="inline">WDT</code>, <code class="inline">RTC</code>, <code class="inline">deepsleep()</code>, <code class="inline">lightsleep()</code></td></tr>
+          <tr><td><code class="inline">machine.ADC</code></td><td>Sì</td><td><code class="inline">ATTN_11DB</code> = massima attenuazione (~12 dB HW); <code class="inline">read_uv()</code> calibrata su ADC1</td></tr>
+          <tr><td><code class="inline">machine.I2S</code></td><td>Sì (<code class="inline">I2S(0)</code>)</td><td>Technical Preview: API soggetta a modifiche</td></tr>
+          <tr><td><code class="inline">esp32.mcu_temperature()</code></td><td>Sì</td><td>Temperatura <strong>interna</strong> del chip in °C; <code class="inline">raw_temperature()</code> non esiste su C3</td></tr>
+          <tr><td><code class="inline">esp32.RMT</code>, <code class="inline">neopixel</code></td><td>Sì</td><td>2 TX + 2 RX; <code class="inline">esp32.RMTRX</code> non è in v1.28.0</td></tr>
+          <tr><td><code class="inline">esp32.Partition</code>, <code class="inline">vfs</code></td><td>Sì</td><td>Layout partizioni e OTA con rollback</td></tr>
+          <tr><td><code class="inline">esp32.wake_on_gpio()</code>, <code class="inline">esp32.gpio_deep_sleep_hold()</code></td><td>Sì</td><td>Risveglio solo da <code class="inline">GPIO0</code>–<code class="inline">GPIO5</code></td></tr>
+          <tr><td><code class="inline">network</code>, <code class="inline">bluetooth.BLE</code>, <code class="inline">espnow</code></td><td>Sì</td><td>Wi-Fi 2,4 GHz e <strong>solo BLE</strong></td></tr>
+          <tr><td><code class="inline">wake_on_ext0/ext1/ulp/touch</code>, <code class="inline">esp32.ULP()</code></td><td><strong>No</strong></td><td>Compilate solo per chip con EXT0/EXT1/ULP/touch; il C3 non li ha</td></tr>
+          <tr><td><code class="inline">machine.TouchPad</code>, <code class="inline">machine.DAC</code></td><td><strong>No</strong></td><td>Nessun touch capacitivo né DAC sul C3</td></tr>
+          <tr><td><code class="inline">machine.CAN</code></td><td><strong>No</strong></td><td>Il chip ha TWAI (CAN 2.0), ma il port MicroPython ufficiale non lo espone: serve ESP-IDF o un build custom</td></tr>
+          <tr><td><code class="inline">esp</code></td><td>Sì</td><td><code class="inline">osdebug()</code>, <code class="inline">flash_size()</code>, <code class="inline">flash_read/write/erase()</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Prima occhiata al codice</h3>
+      <pre><code>from machine import Pin
+import time
+
+# Un LED esterno collegato al GPIO3 con resistenza in serie
+led = Pin(3, Pin.OUT)
+
+# Un pulsante sul GPIO4 con pull-up interno (GPIO4 è anche RTC)
+btn = Pin(4, Pin.IN, Pin.PULL_UP)
+
+led.value(1)        # accende
+time.sleep(0.5)
+led.value(0)        # spegne
+print("Stato pulsante:", btn.value())
+
+import esp32
+print("Temperatura chip:", esp32.mcu_temperature(), "°C")</code></pre>
+
+      <h2 id="pin">Pin e GPIO</h2>
+      <p>Sul modulo ESP32-C3-MINI-1 sono esposti i GPIO <code class="inline">0–10</code>, <code class="inline">18</code>, <code class="inline">19</code>, <code class="inline">20</code>, <code class="inline">21</code>. Evita i pin strapping <code class="inline">2</code>, <code class="inline">8</code>, <code class="inline">9</code> per uscite critiche e ricorda che <code class="inline">GPIO12</code>–<code class="inline">17</code> sono interni alla flash. Le <strong>modalità</strong> principali sono le stesse del classico:</p>
+      <ul>
+        <li><code class="inline">Pin.IN</code> — ingresso (sensori, pulsanti)</li>
+        <li><code class="inline">Pin.OUT</code> — uscita (LED, relè)</li>
+        <li><code class="inline">Pin.PULL_UP</code> / <code class="inline">Pin.PULL_DOWN</code> — resistenza interna (~45 kΩ)</li>
+        <li><code class="inline">Pin.OPEN_DRAIN</code> — uscita open-drain</li>
+        <li><code class="inline">hold=True</code> — mantiene il livello durante il deep sleep (sui pin RTC)</li>
+      </ul>
+      <div class="callout info">
+        <span class="tag">Approfondimento</span>
+        <p>Per la mappa completa e i conflitti reali (FSPI, JTAG, USB, RTC) consulta la <a href="teoria.html#pin">scheda Teoria C3</a>, la <a href="https://docs.micropython.org/en/latest/esp32/quickref.html" target="_blank" rel="noopener">Quick Reference ufficiale</a> e <a href="../dir_work/teoria_esp32c3_approfondimenti.md">dir_work/teoria_esp32c3_approfondimenti.md</a>.</p>
+      </div>
+
+      <h2 id="avvio">Il ciclo di avvio: <code class="inline">boot.py</code> e <code class="inline">main.py</code></h2>
+      <p>Ad ogni accensione o reset, MicroPython esegue automaticamente <strong>in ordine</strong>:</p>
+      <ol class="steps">
+        <li><strong>boot.py</strong>Configurazione di basso livello: connessione Wi-Fi, impostazioni hardware. Qui il codice viene eseguito <em>linearmente</em> (nessun blocco <code class="inline">if __name__</code>).</li>
+        <li><strong>main.py</strong>Il programma applicativo vero e proprio, eseguito subito dopo il boot.</li>
+      </ol>
+      <div class="callout info">
+        <span class="tag">Combinazione consigliata</span>
+        <p>Metti la connessione Wi-Fi in <code class="inline">boot.py</code> e la logica dell'app (ad es. un web server) in <code class="inline">main.py</code>: codice più ordinato e riutilizzabile. Vedi la <a href="rete.html#automatica">scheda Rete</a>.</p>
+      </div>
+
+      <div class="callout danger">
+        <span class="tag">Se il boot "intrappola" la REPL</span>
+        <p>Se <code class="inline">boot.py</code> o <code class="inline">main.py</code> contengono un ciclo infinito, premi <kbd>Ctrl</kbd>+<kbd>C</kbd> appena appare il banner, oppure tieni premuto <strong>BOOT</strong> (<code class="inline">GPIO9</code>) durante il reset.</p>
+      </div>
+
+      <h2 id="buone">Buone pratiche</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Organizza il codice</h4>
+          <p class="small">Riutilizza funzioni in file separati (<code class="inline">wifi_config.py</code>) e importali dove servono, invece di duplicare il codice.</p>
+        </div>
+        <div class="card">
+          <h4>Gestisci gli errori</h4>
+          <p class="small">Usa <code class="inline">try/except</code>, in particolare per rete e sensori: un errore non gestito interrompe lo script.</p>
+        </div>
+        <div class="card">
+          <h4>Attento alla memoria</h4>
+          <p class="small">Il C3 ha 400 KB di SRAM: evita buffer grandi (I2S, framebuffer, TLS), chiudi socket/file e usa <code class="inline">gc.collect()</code> / <code class="inline">gc.mem_free()</code>.</p>
+        </div>
+        <div class="card">
+          <h4>Sicurezza</h4>
+          <p class="small">Non scrivere mai password reali nel codice condiviso/versionato: usa placeholder o file esclusi.</p>
+        </div>
+      </div>
+      <pre><code>import network
+import time
+
+def connetti(ssid, password, timeout=15):
+    wlan = network.WLAN(network.STA_IF)
+    wlan.active(True)
+    wlan.connect(ssid, password)
+    t = 0
+    while not wlan.isconnected() and t &lt; timeout:
+        time.sleep(1)
+        t += 1
+    if not wlan.isconnected():
+        print("Connessione fallita")
+    return wlan
+
+try:
+    wlan = connetti("SSID", "PASSWORD")
+    print("IP:", wlan.ifconfig())
+except Exception as e:
+    print("Errore:", e)</code></pre>
+
+      <h2 id="approfondimenti-mp">Approfondimenti</h2>
+      <details>
+        <summary>Differenze con Python "desktop" (CPython)</summary>
+        <p>MicroPython è un sottoinsieme: mancano alcune librerie standard e alcune funzionalità
+        (ad es. thread avanzati, la parte più ricca di <code class="inline">typing</code>, molti
+        pacchetti di terze parti). Il codice è comunque in gran parte compatibile. Package manager:
+        <code class="inline">mip</code> al posto di <code class="inline">pip</code>, con un indice
+        dedicato (<a href="https://micropython.org/pi" target="_blank" rel="noopener">micropython.org/pi</a>).</p>
+      </details>
+      <details>
+        <summary>Partizioni, OTA e rollback</summary>
+        <p>Il layout MicroPython per flash ≥4 MiB prevede <code class="inline">nvs</code>, <code class="inline">phy_init</code>, <code class="inline">factory</code> e il filesystem FATFS utente. Con <code class="inline">esp32.Partition.find()</code> si elencano le partizioni; dopo un aggiornamento OTA chiamare <code class="inline">esp32.Partition.mark_app_valid_cancel_rollback()</code> per confermare la nuova immagine, altrimenti il bootloader esegue il rollback.</p>
+      </details>
+      <details>
+        <summary>Async/await e asyncio su MicroPython</summary>
+        <p>MicroPython include <code class="inline">asyncio</code>: utile per gestire più attività
+        concorrenti (ad es. server web + lettura sensori) senza bloccare il loop. È lo stesso modello
+        usato internamente da Microdot.</p>
+        <p><a href="https://docs.micropython.org/en/latest/library/asyncio.html" target="_blank" rel="noopener">Documentazione asyncio →</a></p>
+      </details>
+      <details>
+        <summary>WebREPL: REPL via browser</summary>
+        <p>Con <code class="inline">webrepl.start()</code> (in <code class="inline">boot.py</code>)
+        puoi aprire una REPL via Wi-Fi dal browser, utile quando la scheda è lontana dal PC.</p>
+        <p>Configurazione, connessione, trasferimento file, note per il C3 e sicurezza sono nella <a href="../webrepl.html">pagina dedicata al WebREPL →</a>.</p>
+      </details>
+
+      <nav class="pager">
+        <a href="rete.html"><span class="dir">← Indietro</span>Rete e Wi-Fi (C3)</a>
+        <a href="esempi.html"><span class="dir">Avanti →</span>Esempi pratici (C3)</a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <p>Sezione Varianti ESP · materiale didattico ESP32-C3 + MicroPython · sito statico senza JavaScript</p>
+  <p>
+    <a href="../index.html">Sito ESP32 classico</a> ·
+    <a href="index.html">Home C3</a> ·
+    <a href="teoria.html">Teoria</a> ·
+    <a href="configurazione.html">Configurazione</a> ·
+    <a href="rete.html">Rete</a> ·
+    <a href="micropython.html">MicroPython</a> ·
+    <a href="../webrepl.html">WebREPL</a> ·
+    <a href="esempi.html">Esempi</a>
+  </p>
+</footer>
+
+</body>
+</html>

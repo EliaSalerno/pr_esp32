@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebREPL — REPL via browser — ESP32 + MicroPython</title>
+<meta name="description" content="Configurare e usare WebREPL su ESP32 e ESP32-C3 con MicroPython: webrepl_setup, password, porta 8266, client browser, webrepl_cli.py, trasferimento file e sicurezza.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">ESP</span>
+      <span>ESP32 · MicroPython<small>Guida passo-passo</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigazione principale">
+      <a href="index.html">Home</a>
+      <a href="teoria.html">Teoria</a>
+      <a href="configurazione.html">Configurazione</a>
+      <a href="rete.html">Rete</a>
+      <a href="micropython.html">MicroPython</a>
+      <a href="esempi.html">Esempi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">Home</a> / <a href="micropython.html">MicroPython</a> / WebREPL</p>
+
+  <div class="page-grid">
+    <aside class="side">
+      <h4>In questa pagina</h4>
+      <a href="#cos-e">1. Cos'è WebREPL</a>
+      <a href="#requisiti">2. Requisiti</a>
+      <a href="#setup">3. Configurazione iniziale</a>
+      <a href="#connessione">4. Connessione dal browser</a>
+      <a href="#file">5. Trasferimento file</a>
+      <a href="#sicurezza">6. Sicurezza</a>
+      <a href="#c3">7. Note per ESP32-C3</a>
+      <a href="#problemi">8. Problemi comuni</a>
+      <a href="#fonti">Fonti</a>
+    </aside>
+
+    <div>
+      <h1>WebREPL: REPL via browser</h1>
+      <p class="lead">
+        Il <strong>WebREPL</strong> è un terminale interattivo di MicroPython raggiungibile via
+        <strong>WebSocket</strong> da un browser, senza cavo seriale: utile quando la scheda è
+        montata in un'altra stanza o chiusa in un contenitore. È una funzione <strong>sperimentale</strong>
+        del port ESP32, disponibile sia sull'ESP32 classico sia sull'ESP32-C3.
+      </p>
+
+      <!-- 1 -->
+      <h2 id="cos-e">1. Cos'è WebREPL</h2>
+      <div class="card">
+        <p>
+          Rispetto alla REPL seriale (UART0 / USB CDC), WebREPL apre un daemon sulla scheda che
+          ascolta sulla <strong>porta TCP 8266</strong> tramite il protocollo WebSocket. Il client
+          è una pagina HTML che parla direttamente con la scheda nella <strong>rete locale</strong>:
+          anche usando il client ospitato su <code class="inline">micropython.org/webrepl</code>,
+          la connessione <code class="inline">ws://IndirizzoIP:8266</code> resta fra il tuo PC e la
+          scheda, non passa dai server di MicroPython.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="v">8266</span><span class="k">Porta WebSocket</span></div>
+        <div class="stat"><span class="v">ws://</span><span class="k">Non wss://</span></div>
+        <div class="stat"><span class="v">1</span><span class="k">Connessione alla volta</span></div>
+        <div class="stat"><span class="v">4–9</span><span class="k">Caratteri password</span></div>
+      </div>
+      <div class="callout info">
+        <span class="tag">Il daemon ascolta su tutte le interfacce attive</span>
+        <p>Puoi raggiungere WebREPL sia tramite la <strong>station</strong> (scheda collegata al tuo router Wi‑Fi, vedi <a href="rete.html#automatica">scheda Rete</a>) sia tramite l'<strong>Access Point</strong> creato dalla scheda (vedi <a href="rete.html#ap">modalità AP</a>).</p>
+      </div>
+      <p class="small muted">
+        WebREPL non occupa la porta seriale del PC: il REPL UART0/USB e WebREPL accedono alla
+        <em>stessa sessione Python</em>. Puoi quindi continuare a usare <code class="inline">mpremote</code>
+        o Thonny sul cavo, ma non può esserci più di una connessione WebREPL attiva alla volta.
+      </p>
+
+      <!-- 2 -->
+      <h2 id="requisiti">2. Requisiti</h2>
+      <ul>
+        <li>Firmware MicroPython con i moduli <code class="inline">webrepl</code> e <code class="inline">webrepl_setup</code> (presenti nel firmware del repository: <a href="configurazione/firmware/esp32/ESP32_GENERIC-20260824-v1.29.0.bin">ESP32 classico</a> e <a href="configurazione/firmware/esp32c3/ESP32_GENERIC_C3-20260406-v1.28.0.bin">ESP32-C3</a>).</li>
+        <li>Prima configurazione: <strong>accesso alla REPL seriale</strong> via <code class="inline">mpremote</code> o Thonny (vedi <a href="configurazione.html#fase3">configurazione, FASE 3</a> e <a href="varianti_esp/configurazione.html#fase3">FASE 3 C3</a>).</li>
+        <li>Un client WebREPL: <a href="https://github.com/micropython/webrepl" target="_blank" rel="noopener">micropython/webrepl</a> (aprire <code class="inline">webrepl.html</code> in Firefox/Chrome) oppure la versione ospitata su <a href="http://micropython.org/webrepl" target="_blank" rel="noopener">micropython.org/webrepl</a>.</li>
+        <li>La scheda collegata a una rete Wi‑Fi <strong>a 2,4 GHz</strong> (sta o AP) e il suo <strong>indirizzo IP</strong>.</li>
+      </ul>
+
+      <!-- 3 -->
+      <h2 id="setup">3. Configurazione iniziale</h2>
+      <p>Accedi alla REPL seriale e avvia la procedura guidata:</p>
+      <div class="code-head"><span>REPL seriale (mpremote)</span></div>
+      <pre class="term"><code>mpremote connect COM3
+&gt;&gt;&gt; import webrepl_setup</code></pre>
+      <p>La procedura chiede due cose:</p>
+      <ol class="steps">
+        <li><strong>Avvio automatico al boot</strong>: premi <kbd>E</kbd> per abilitarlo oppure <kbd>D</kbd> per disabilitarlo. Con <kbd>E</kbd> vengono aggiunte a <code class="inline">boot.py</code> le righe <code class="inline">import webrepl</code> e <code class="inline">webrepl.start()</code>.</li>
+        <li><strong>Password</strong>: lunghezza <strong>4–9 caratteri</strong>, da confermare. Viene salvata in chiaro in <code class="inline">webrepl_cfg.py</code> sul filesystem della scheda.</li>
+      </ol>
+      <p>Al termine la procedura chiede di riavviare la scheda. Se hai scelto <kbd>D</kbd> (o vuoi avviarlo a comando), puoi farlo manualmente:</p>
+      <div class="code-head"><span>Avvio manuale</span></div>
+      <pre><code>import webrepl
+
+webrepl.start()                    # usa la password configurata
+# oppure, temporaneamente:
+webrepl.start(password='PASSWORD')</code></pre>
+      <div class="callout warn">
+        <span class="tag">Ordine di avvio</span>
+        <p>Se il daemon parte da <code class="inline">boot.py</code>, la connessione Wi‑Fi deve già essere attiva (o configurata come AP) <strong>prima</strong> di <code class="inline">webrepl.start()</code>. Se la scheda si collega al router con <code class="inline">connect_wifi()</code>, chiama WebREPL subito dopo. Vedi <a href="rete.html#automatica">connessione automatica</a>.</p>
+      </div>
+      <p>Per conoscere l'IP da inserire nel client:</p>
+      <pre><code>import network
+print(network.WLAN(network.STA_IF).ifconfig()[0])   # IP station
+print(network.WLAN(network.AP_IF).ifconfig()[0])    # IP AP (di solito 192.168.4.1)</code></pre>
+
+      <!-- 4 -->
+      <h2 id="connessione">4. Connessione dal browser</h2>
+      <ol class="steps">
+        <li><strong>Apri il client</strong>: Scarica <code class="inline">webrepl.html</code> dal <a href="https://github.com/micropython/webrepl" target="_blank" rel="noopener">repository ufficiale</a> e aprilo nel browser (Firefox o Chrome), oppure usa <a href="http://micropython.org/webrepl" target="_blank" rel="noopener">http://micropython.org/webrepl</a>.</li>
+        <li><strong>Indirizzo</strong>: inserisci <code class="inline">ws://192.168.1.50:8266</code> (sostituendo con l'IP della scheda). Se usi l'AP della scheda: <code class="inline">ws://192.168.4.1:8266</code>.</li>
+        <li><strong>Password</strong>: inserisci quella scelta in <code class="inline">webrepl_setup</code> e premi <em>Connect</em>.</li>
+        <li><strong>Usa la REPL</strong>: digita <code class="inline">help()</code> o <code class="inline">import machine; print(machine.freq())</code> proprio come nella REPL seriale.</li>
+      </ol>
+      <div class="callout danger">
+        <span class="tag">HTTP, non HTTPS</span>
+        <p>Il client WebREPL <strong>non funziona se aperto da una pagina HTTPS</strong>: i browser bloccano le connessioni WebSocket non cifrate (<code class="inline">ws://</code>) da pagine sicure. Usa il file <code class="inline">webrepl.html</code> in locale oppure l'indirizzo <code class="inline">http://</code>. Non cercare di aggirare il limite con <code class="inline">wss://</code>: la scheda non ha TLS sul daemon WebREPL.</p>
+      </div>
+      <p class="small muted">
+        Se la pagina del client è salvata in locale, il browser può mostrare un avviso sulle connessioni
+        miste: è normale, il traffico resta sulla tua rete locale.
+      </p>
+
+      <!-- 5 -->
+      <h2 id="file">5. Trasferimento file</h2>
+      <p>
+        Per inviare o recuperare file via WebREPL si usa <code class="inline">webrepl_cli.py</code>
+        (incluso nel <a href="https://github.com/micropython/webrepl" target="_blank" rel="noopener">repository micropython/webrepl</a>).
+        Il protocollo è in fase alpha e il trasferimento è lento: per file grandi o uso quotidiano
+        resta preferibile <a href="configurazione.html#mpremote"><code class="inline">mpremote</code></a>.
+      </p>
+      <div class="code-head"><span>webrepl_cli.py — esempi</span></div>
+      <pre class="term"><code># REPL interattiva via terminale (porta di default 8266)
+python webrepl_cli.py -p PASSWORD 192.168.1.50
+
+# Copia un file dal PC alla scheda
+python webrepl_cli.py -p PASSWORD main.py 192.168.1.50:main.py
+
+# Copia un file dalla scheda al PC
+python webrepl_cli.py -p PASSWORD 192.168.1.50:main.py .</code></pre>
+      <div class="callout info">
+        <span class="tag">Una sola connessione WebREPL</span>
+        <p>Il daemon accetta <strong>un solo client WebREPL alla volta</strong>: se hai il browser connesso, <code class="inline">webrepl_cli.py</code> non può trasferire file (e viceversa). Chiudi la scheda del browser prima di usare la CLI. La REPL seriale, invece, resta indipendente.</p>
+      </div>
+
+      <!-- 6 -->
+      <h2 id="sicurezza">6. Sicurezza</h2>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Rischio</th><th>Preventivo</th></tr></thead>
+        <tbody>
+          <tr><td>Password in chiaro in <code class="inline">webrepl_cfg.py</code></td><td>Non committare mai <code class="inline">webrepl_cfg.py</code> né <code class="inline">boot.py</code> con password reali: nel repo si usano solo placeholder <code class="inline">"SSID"</code> / <code class="inline">"PASSWORD"</code>.</td></tr>
+          <tr><td><code class="inline">ws://</code> non cifrato</td><td>Usare WebREPL solo su <strong>rete locale fidata</strong>, non su reti pubbliche o condivise: terminale e file transitano in chiaro.</td></tr>
+          <tr><td>Daemon always-on</td><td>Disabilitare l'avvio automatico (<kbd>D</kbd> in <code class="inline">webrepl_setup</code>) quando non serve, o commentare le righe in <code class="inline">boot.py</code>.</td></tr>
+          <tr><td>Funzione sperimentale</td><td>Non affidare a WebREPL operazioni critiche in produzione; preferire <code class="inline">mpremote</code> per il lavoro quotidiano e OTA per gli aggiornamenti in campo.</td></tr>
+          <tr><td>Client ospitato online</td><td>Il client su <code class="inline">http://micropython.org/webrepl</code> è servito in HTTP: scaricarlo dal repository ufficiale e aprirlo in locale è più trasparente.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <!-- 7 -->
+      <h2 id="c3">7. Note per ESP32-C3</h2>
+      <p>
+        La procedura è identica a quella dell'ESP32 classico: il firmware
+        <code class="inline">ESP32_GENERIC_C3-20260406-v1.28.0.bin</code> include <code class="inline">webrepl</code>,
+        <code class="inline">webrepl_setup</code> e <code class="inline">webrepl_cfg.py</code>.
+        Due precisazioni specifiche del C3:
+      </p>
+      <ul>
+        <li><strong>Due REPL seriali</strong>: oltre a UART0 (<code class="inline">GPIO20</code>/<code class="inline">21</code>) c'è la USB CDC nativa (<code class="inline">GPIO18</code>/<code class="inline">19</code>). WebREPL coesiste con entrambe, ma se il codice entra in deep sleep la Wi‑Fi e la CDC si scollegano e WebREPL diventa irraggiungibile fino al risveglio.</li>
+        <li><strong>Memoria più stretta</strong>: 400 KB di SRAM. Tenere WebREPL attivo insieme a Wi‑Fi, BLE e buffer grandi (I2S, TLS) può portare a <code class="inline">MemoryError</code>: controlla con <code class="inline">gc.mem_free()</code> e <code class="inline">esp32.idf_heap_info()</code> (vedi <a href="varianti_esp/micropython.html">MicroPython C3</a>).</li>
+      </ul>
+
+      <!-- 8 -->
+      <h2 id="problemi">8. Problemi comuni</h2>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Sintomo</th><th>Causa probabile</th><th>Soluzione</th></tr></thead>
+        <tbody>
+          <tr><td><code class="inline">WebREPL is not configured, run 'import webrepl_setup'</code></td><td>Non è stata eseguita la configurazione iniziale</td><td>Esegui <code class="inline">import webrepl_setup</code> dalla REPL seriale e riavvia</td></tr>
+          <tr><td>Il client non si connette (Connection refused / timeout)</td><td>Daemon non avviato, IP errato, porta 8266 bloccata dal firewall o Wi‑Fi non connesso</td><td>Verifica <code class="inline">wlan.ifconfig()</code>, <code class="inline">webrepl.start()</code> e che PC e scheda siano sulla stessa rete</td></tr>
+          <tr><td>La pagina del client non apre il WebSocket</td><td>Client aperto via HTTPS (solo <code class="inline">ws://</code> ammesso)</td><td>Scarica <code class="inline">webrepl.html</code> e aprilo da file locale, oppure usa <code class="inline">http://micropython.org/webrepl</code></td></tr>
+          <tr><td>Password rifiutata</td><td>Password sbagliata o <code class="inline">webrepl_cfg.py</code> assente/corrotto</td><td>Riesegui <code class="inline">import webrepl_setup</code>; ricorda che deve avere 4–9 caratteri</td></tr>
+          <tr><td><code class="inline">webrepl_cli.py</code> non trasferisce</td><td>Il browser è già connesso a WebREPL</td><td>Chiudi la scheda del browser: è ammessa una sola connessione WebREPL</td></tr>
+          <tr><td>Il trasferimento file è lentissimo o si interrompe</td><td>Protocollo alpha e Wi‑Fi congestionato</td><td>Usa <code class="inline">mpremote connect COM3 fs cp</code> via cavo</td></tr>
+          <tr><td>WebREPL non risponde dopo il deep sleep</td><td>Wi‑Fi spento durante il sonno</td><td>Riavvia il daemon all'uscita dal deep sleep, in <code class="inline">main.py</code> dopo la riconnessione</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <!-- FONTI -->
+      <h2 id="fonti">Fonti e collegamenti</h2>
+      <div class="callout tip">
+        <span class="tag">Documentazione e strumenti</span>
+        <p>
+          <a href="https://docs.micropython.org/en/latest/esp32/quickref.html#webrepl-web-browser-interactive-prompt" target="_blank" rel="noopener">MicroPython ESP32 Quick Reference — WebREPL</a> ·
+          <a href="https://github.com/micropython/webrepl" target="_blank" rel="noopener">Repository client e webrepl_cli.py</a> ·
+          <a href="http://micropython.org/webrepl" target="_blank" rel="noopener">Client online</a>
+        </p>
+      </div>
+      <div class="grid cols-2">
+        <div class="card"><h4>Schede correlate</h4><p class="small"><a href="micropython.html">MicroPython</a> · <a href="varianti_esp/micropython.html">MicroPython C3</a> · <a href="rete.html">Rete e Wi-Fi</a> · <a href="configurazione.html#mpremote">Comandi mpremote</a></p></div>
+        <div class="card"><h4>Firmware nel repository</h4><p class="small"><a href="configurazione/firmware/esp32/ESP32_GENERIC-20260824-v1.29.0.bin">ESP32 classico v1.29.0</a> · <a href="configurazione/firmware/esp32c3/ESP32_GENERIC_C3-20260406-v1.28.0.bin">ESP32-C3 v1.28.0</a></p></div>
+      </div>
+
+      <nav class="pager">
+        <a href="micropython.html"><span class="dir">← Indietro</span>MicroPython</a>
+        <a href="rete.html"><span class="dir">Avanti →</span>Rete e Wi-Fi</a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <p>Materiale didattico ESP32 + MicroPython · sito statico senza JavaScript</p>
+  <p>
+    <a href="index.html">Home</a> ·
+    <a href="scegli_dispositivo.html">Scegli il dispositivo</a> ·
+    <a href="teoria.html">Teoria</a> ·
+    <a href="configurazione.html">Configurazione</a> ·
+    <a href="rete.html">Rete</a> ·
+    <a href="micropython.html">MicroPython</a> ·
+    <a href="webrepl.html">WebREPL</a> ·
+    <a href="esempi.html">Esempi</a>
+  </p>
+</footer>
+
+</body>
+</html>
