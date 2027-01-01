@@ -19,8 +19,8 @@
   --warn: #fbbf24;
   --danger: #f87171;
   --code-bg: #0a0e14;
-  --radius: 14px;
-  --radius-sm: 9px;
+  --radius: 4px;
+  --radius-sm: 3px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
   --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
@@ -47,6 +47,43 @@ img { max-width: 100%; height: auto; }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--brand-2); text-decoration: underline; }
+
+/* ---------- Background tematici (solo index, teoria, configurazione e rete) ---------- */
+body.home-bg,
+body.teoria-bg,
+body.configurazione-bg,
+body.rete-bg {
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+body.home-bg {
+  background-image:
+    linear-gradient(180deg, rgba(14, 17, 22, 0.68), rgba(14, 17, 22, 0.86)),
+    url("../images/homepage.jpeg");
+}
+body.teoria-bg {
+  background-image:
+    linear-gradient(180deg, rgba(14, 17, 22, 0.68), rgba(14, 17, 22, 0.86)),
+    url("../images/teoria.jpeg");
+}
+body.configurazione-bg {
+  background-image:
+    linear-gradient(180deg, rgba(14, 17, 22, 0.68), rgba(14, 17, 22, 0.86)),
+    url("../images/configurazione.jpeg");
+}
+body.rete-bg {
+  background-image:
+    linear-gradient(180deg, rgba(14, 17, 22, 0.68), rgba(14, 17, 22, 0.86)),
+    url("../images/rete.jpeg");
+}
+body.home-bg .hero {
+  background:
+    linear-gradient(180deg, rgba(255, 90, 60, 0.10), transparent 70%),
+    rgba(20, 26, 34, 0.68);
+  backdrop-filter: blur(4px);
+}
 
 /* ---------- Top navigation ---------- */
 .topbar {
@@ -80,7 +117,7 @@ a:hover { color: var(--brand-2); text-decoration: underline; }
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: linear-gradient(135deg, var(--brand), var(--brand-2));
   color: #14110d;
   font-size: 0.78rem;
@@ -97,7 +134,7 @@ a:hover { color: var(--brand-2); text-decoration: underline; }
 .nav a {
   color: var(--muted);
   padding: 0.42rem 0.72rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -125,13 +162,13 @@ a:hover { color: var(--brand-2); text-decoration: underline; }
   font-size: 0.9rem;
 }
 .side h4 { margin: 0 0 0.6rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); }
-.side a { display: block; color: var(--muted); padding: 0.3rem 0.5rem; border-radius: 7px; border-left: 2px solid transparent; }
+.side a { display: block; color: var(--muted); padding: 0.3rem 0.5rem; border-radius: var(--radius-sm); border-left: 2px solid transparent; }
 .side a:hover { background: var(--panel-2); color: var(--text); text-decoration: none; border-left-color: var(--accent); }
 
 /* ---------- Hero ---------- */
 .hero {
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--radius);
   padding: 2.6rem 2rem;
   background:
     linear-gradient(180deg, rgba(255, 90, 60, 0.08), transparent 70%),
@@ -151,14 +188,14 @@ a:hover { color: var(--brand-2); text-decoration: underline; }
   border: 1px solid var(--line);
   background: var(--panel);
   padding: 0.25rem 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   margin-bottom: 1rem;
 }
 .hero-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.4rem; }
 .btn {
   display: inline-block;
   padding: 0.6rem 1.1rem;
-  border-radius: 10px;
+  border-radius: var(--radius);
   font-weight: 700;
   border: 1px solid var(--line);
   background: var(--panel);
@@ -185,7 +222,7 @@ kbd, code.inline {
   font-size: 0.86em;
   background: var(--panel-2);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 0.08rem 0.4rem;
 }
 
@@ -217,7 +254,7 @@ kbd, code.inline {
 .toc-card:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--brand); }
 .toc-card .num {
   display: inline-grid; place-items: center;
-  width: 34px; height: 34px; border-radius: 9px;
+  width: 34px; height: 34px; border-radius: var(--radius-sm);
   background: var(--panel-2); border: 1px solid var(--line);
   color: var(--brand-2); font-weight: 800; margin-bottom: 0.6rem;
 }
@@ -234,7 +271,7 @@ kbd, code.inline {
 .chip {
   font-size: 0.8rem; font-weight: 600;
   background: var(--panel-2); border: 1px solid var(--line);
-  color: var(--text); padding: 0.22rem 0.6rem; border-radius: 999px;
+  color: var(--text); padding: 0.22rem 0.6rem; border-radius: var(--radius-sm);
 }
 
 /* ---------- Callouts ---------- */
@@ -327,7 +364,7 @@ details > :not(summary) { margin-left: 0.2rem; }
   counter-increment: step;
   content: counter(step);
   position: absolute; left: -1rem; top: -0.15rem;
-  width: 2rem; height: 2rem; border-radius: 50%;
+  width: 2rem; height: 2rem; border-radius: var(--radius-sm);
   display: grid; place-items: center;
   background: linear-gradient(135deg, var(--brand), var(--brand-2));
   color: #14110d; font-weight: 800; font-size: 0.9rem;
@@ -389,7 +426,7 @@ figcaption { color: var(--muted); font-size: 0.82rem; margin-top: 0.45rem; }
 /* ---------- Print ---------- */
 @media print {
   .topbar, .side, .pager, .site-foot { display: none !important; }
-  body { background: #fff; color: #000; font-size: 12pt; }
+  body, body.home-bg, body.teoria-bg, body.configurazione-bg, body.rete-bg { background: #fff; color: #000; font-size: 12pt; }
   .card, pre, table, .callout { box-shadow: none; border-color: #999; }
   a { color: #000; }
 }
