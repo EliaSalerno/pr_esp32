@@ -103,7 +103,7 @@ void paginaWeb() {
 void setup() {
   Serial.begin(115200);
   dht.begin();
-  WiFi.begin("NOME_RETE", "PASSWORD");
+  WiFi.begin("SSID", "PASSWORD");
   while (WiFi.status() != WL_CONNECTED) delay(300);
   Serial.println(WiFi.localIP());   // apri questo indirizzo nel browser
   server.on("/", paginaWeb);
@@ -124,7 +124,7 @@ WebServer server(80);
 
 void setup() {
   pinMode(RELE, OUTPUT);
-  WiFi.begin("NOME_RETE", "PASSWORD");
+  WiFi.begin("SSID", "PASSWORD");
   while (WiFi.status() != WL_CONNECTED) delay(300);
   server.on("/on",  []{ digitalWrite(RELE, HIGH); server.send(200, "text/plain", "Acceso"); });
   server.on("/off", []{ digitalWrite(RELE, LOW);  server.send(200, "text/plain", "Spento"); });

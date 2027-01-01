@@ -35,6 +35,6 @@ def connect_wifi(ssid, password, timeout=15):
     return wlan
 
 if __name__ == "__main__":
-    SSID = "Greppi-5G"
-    PASSWORD = "withProxy"
+    SSID = "SSID"
+    PASSWORD = "PASSWORD"
     connect_wifi(SSID, PASSWORD)

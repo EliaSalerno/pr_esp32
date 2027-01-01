@@ -27,6 +27,6 @@ def connect_wifi(ssid, password, timeout=15):
     print("\nConnesso!")
     print("Config di rete:", wlan.ifconfig())
     return wlan
-SSID = "TP-Link_4CF8"
-PASSWORD = "74610693"
+SSID = "SSID"
+PASSWORD = "PASSWORD"
 connect_wifi(SSID, PASSWORD)
