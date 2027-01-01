@@ -107,8 +107,8 @@ def connect_wifi(ssid, password, timeout=15):
     return wlan
 
 if __name__ == "__main__":
-    SSID = "TUO_SSID"
-    PASSWORD = "TUA_PASSWORD"
+    SSID = "SSID"
+    PASSWORD = "PASSWORD"
     connect_wifi(SSID, PASSWORD)
 ```
 

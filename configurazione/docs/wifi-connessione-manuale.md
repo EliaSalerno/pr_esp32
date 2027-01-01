@@ -62,10 +62,10 @@ def connect_wifi(ssid, password, timeout=15):
 Il modo più rapido: import del modulo + chiamata esplicita della funzione, tutto in un comando.
 
 ```bash
-mpremote connect COM5 exec "import wifi_config; wifi_config.connect_wifi('NOME_RETE', 'PASSWORD_RETE')"
+mpremote connect COM5 exec "import wifi_config; wifi_config.connect_wifi('SSID', 'PASSWORD')"
 ```
 
-Sostituisci `NOME_RETE` e `PASSWORD_RETE` con le credenziali reali. Vedrai l'output in tempo reale: i puntini di attesa, poi "Connesso!" con l'indirizzo IP assegnato.
+Sostituisci `SSID` e `PASSWORD` con le credenziali reali. Vedrai l'output in tempo reale: i puntini di attesa, poi "Connesso!" con l'indirizzo IP assegnato.
 
 ---
 
@@ -81,7 +81,7 @@ mpremote connect COM5
 **2. Digita (o incolla, con attenzione all'indentazione):**
 ```python
 import wifi_config
-wifi_config.connect_wifi('NOME_RETE', 'PASSWORD_RETE')
+wifi_config.connect_wifi('SSID', 'PASSWORD')
 ```
 
 **3. Per uscire dalla REPL:** Ctrl+]
@@ -103,7 +103,7 @@ Se l'IP restituito è tutto a zero (`0.0.0.0`), la scheda non è connessa in que
 Se hai già fatto `import wifi_config` in precedenza nella stessa sessione REPL (senza uscire), un secondo `import wifi_config` **non ri-esegue** il modulo (Python lo tiene in cache). Per rilanciare la connessione in quel caso, richiama direttamente la funzione senza reimportare:
 
 ```python
-wifi_config.connect_wifi('NOME_RETE', 'PASSWORD_RETE')
+wifi_config.connect_wifi('SSID', 'PASSWORD')
 ```
 
 oppure chiudi e riapri la connessione mpremote per ripartire da zero.

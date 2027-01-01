@@ -218,7 +218,7 @@ mpremote exec "import network; network.hostname('esp32-lab')"
 Creare un AP:
 
 ```bash
-mpremote exec "import network; ap = network.WLAN(network.AP_IF); ap.active(True); ap.config(essid='ESP32-AP', password='12345678', authmode=network.AUTH_WPA2_PSK); print(ap.ifconfig())"
+mpremote exec "import network; ap = network.WLAN(network.AP_IF); ap.active(True); ap.config(essid='SSID', password='PASSWORD', authmode=network.AUTH_WPA2_PSK); print(ap.ifconfig())"
 ```
 
 Il tipico IP dell'AP è `192.168.4.1`.

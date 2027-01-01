@@ -52,8 +52,8 @@ def connect_wifi(ssid, password, timeout=15):
     return wlan
 
 # Esecuzione automatica all'avvio (nessun blocco if __name__)
-SSID = "NOME_RETE"
-PASSWORD = "PASSWORD_RETE"
+SSID = "SSID"
+PASSWORD = "PASSWORD"
 connect_wifi(SSID, PASSWORD)
 ```
 
@@ -81,7 +81,7 @@ mpremote connect COM5
 
 Dovresti vedere apparire automaticamente:
 ```
-Connessione a NOME_RETE...
+Connessione a SSID...
 ....
 Connesso!
 Config di rete: ('192.168.1.xx', '255.255.255.0', '192.168.1.1', '192.168.1.1')
